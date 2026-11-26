@@ -50,9 +50,11 @@ edit that fixes it. Keep passages that already work.
 - [ ] **C08-C11, C13-C16, C21-C22: Check what each repeated form does.** Read adjacent
   sentences for matching openers, repeated `not X but Y`, `No X. No Y.` chains, staged reveals,
   stacked questions, or a concluding slogan. Remove a frame that delays or repeats the point.
-  Keep a real contrast, teaching question, three-item list, or useful signpost. Keep the writer's
-  em dashes, Oxford commas, and other punctuation unless there is a specific style or reading
-  problem. Give the reader the current decision rather than draft history unless a change
+  Keep a real contrast, teaching question, three-item list, or useful signpost. For C12, keep
+  parallel glossary definitions when the shared form helps readers compare terms. For C14, check
+  the source layout before treating a list separator in extracted text as a prose dash. Keep the
+  writer's em dashes, Oxford commas, and other punctuation unless there is a specific style or
+  reading problem. Give the reader the current decision rather than draft history unless a change
   matters to them. Clear draft markers and verify references.
   Basis: [Willison and Bronsdon](checklist-sources.md#pattern-tools),
   [Powell and Pew](checklist-sources.md#punctuation-and-prevalence), and the

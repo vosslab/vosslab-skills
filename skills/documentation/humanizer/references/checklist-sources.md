@@ -93,7 +93,16 @@ they are. Neither counts as human testing of this checklist.
   (open-source editing skill): separate a candidate match, a finding supported by context, and an
   edit authorized by the user. Protect quotations, data, code, URLs, and identifiers in ordinary
   cleanup. Use E02 and C23. Borrow the review procedure and exceptions, not punctuation quotas
-  or claims about human authorship.
+  or claims about human authorship. Its
+  [pinned source-format correction](https://github.com/conorbronsdon/avoid-ai-writing/tree/a5d6bae7c0d762dbcff74ca86c17a7ac9fee4151)
+  excludes eligible Markdown glossary definitions from a rhythm sample and distinguishes
+  source-marked list separators from prose dashes. For C12/C14, preserve useful definitions and
+  inspect the source structure before editing an extraction. Its 73-candidate exception audit
+  has only development-fixture positives, so zero measured suppressed positives does not
+  establish zero recall cost on ordinary prose. Keep-as-is example (constructed): `Mean: the
+  arithmetic average. Median: the middle ordered value.` Parallel definitions aid comparison;
+  forced variation adds no precision. This is a tool-input correction, not reader testing or
+  independent detector validation.
 - **Simon Willison, [LLM cliche highlighter](https://tools.simonwillison.net/llm-cliche-highlighter)**
   (pattern matcher): inspect repeated openers and sentence frames, staged reveals, stacked
   questions, and negation chains. Matches can also reflect intentional teaching, technical lists,

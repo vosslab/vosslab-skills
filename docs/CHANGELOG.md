@@ -12,6 +12,13 @@
   Examples show how to check textarea growth, keyboard dismissal of a help popover, and the
   dimensions of a PNG exported from a canvas. Folder and project modernization
   requests use Google's workflow to find and verify legacy patterns.
+## 2026-11-23
+
+### Fixes and Maintenance
+
+- Refined humanizer C12/C14 to preserve parallel glossary definitions and check source layout
+  before treating extracted list separators as prose dashes. Added the pinned resource's limits
+  and a constructed keep-as-is example; no authorship test or punctuation quota is implied.
 
 ## 2026-11-18
 
