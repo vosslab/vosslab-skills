@@ -34,8 +34,7 @@ skill guidance. Keep the split explicit and easy to scan:
 
 ## Repo-local instruction files
 
-- Shared guidance: read the repo's `AGENTS.md` and `CLAUDE.md` before
-  nontrivial edits.
+- Read the repository instructions that apply to the files you plan to change.
 - Local guidance: deeper domain docs stay authoritative for repo-specific
   workflow and vocabulary.
 

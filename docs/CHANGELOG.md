@@ -7,9 +7,10 @@
 - Connected CSS Creative Expert and TypeScript Engineer to Google's Modern Web Guidance.
   Their local references now include worked examples for tooltip placement and DOM type narrowing.
 - Extended Modern Web Guidance to Wasm Rust Expert and clarified its role in all three skills.
-  Before writing custom behavior, the three skills now check what HTML, CSS, and web APIs
-  already provide in the project's supported browsers. Examples cover auto-growing textareas,
-  declarative popovers, and exporting a canvas as PNG. Folder and project modernization
+  Each skill refers to `modern-web-guidance` by its portable name and makes it the first
+  reference for web work, because agents often reproduce working 2019-era patterns.
+  Examples show how to check textarea growth, keyboard dismissal of a help popover, and the
+  dimensions of a PNG exported from a canvas. Folder and project modernization
   requests use Google's workflow to find and verify legacy patterns.
 
 ## 2026-11-18

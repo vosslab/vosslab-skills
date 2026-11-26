@@ -5,6 +5,11 @@ description: Use when CSS-specific composition, cascade behavior, responsive lay
 
 # CSS creative expert
 
+**Consult Google's Modern Web Guidance skill (`modern-web-guidance`) first for web UI and CSS work.**
+AI agents often reproduce 2019-era patterns that still work even though the web platform has
+gained new capabilities. Start with the layout or interaction the user needs. Use the native
+HTML or CSS feature that provides it in the project's supported browsers.
+
 ## Overview
 
 Turn an imprecise request to improve a page into a small, rendered, maintainable
@@ -15,15 +20,13 @@ judgment to `ui-ux-engineer`.
 
 ## Modern Web Guidance
 
-Before adding a layout workaround or measuring elements in script, consult Google's
-`$modern-web-guidance:modern-web-guidance` for the layout or interaction the user needs.
-Check whether native HTML or CSS provides it in the project's supported browsers. For an
-auto-growing textarea, try `field-sizing: content` and check its size when empty and when
-filled. Add scripted sizing only if a supported browser still needs it to meet the requirement.
+For an auto-growing textarea, use `field-sizing: content`. Type several lines, then clear
+the field. Check that it grows and returns to a usable empty size. Apply the guide's fallback
+where a target browser needs it.
 
 CSS Creative Expert owns layout, cascade, theming, motion, and verification of the rendered
 result. Look up the relevant guide for accessibility, rendering performance, and fallbacks.
-If the plugin or guide is unavailable, use MDN and the local topic index. Its
+If the skill or guide is unavailable, use MDN and the local topic index. Its
 [tooltip placement example](references/topic_index.md#anchored-tooltip-placement) shows how to
 check a fallback at the viewport edge. When asked to modernize a folder or project, use
 Google's modernization workflow to find and verify legacy patterns.

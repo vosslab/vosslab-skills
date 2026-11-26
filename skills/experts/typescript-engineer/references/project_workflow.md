@@ -10,7 +10,7 @@ through [topic_index.md](topic_index.md).
 
 Inspect the target repo before writing type code:
 
-- Read the target repo's `AGENTS.md` and `CLAUDE.md` overrides first, if they exist.
+- Read the repository instructions that apply to the files you plan to change.
 - Read `tsconfig.json` for current strictness (`strict`, `noUncheckedIndexedAccess`,
   `exactOptionalPropertyTypes`, `noImplicitOverride`, `useUnknownInCatchVariables`,
   `verbatimModuleSyntax`).
@@ -51,7 +51,7 @@ follow the greenfield path.
 ## Existing-repo workflow
 
 1. Inspect first (free before any change):
-   - Read repo-local `AGENTS.md` and `CLAUDE.md` overrides first, if present.
+   - Check the repository instructions for local overrides.
    - Read `tsconfig.json` strictness and note which strict flags are off.
    - Search `as` casts and `any` to map the unsafe surface.
    - Map module boundaries and which types cross them.

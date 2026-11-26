@@ -5,6 +5,11 @@ description: Use when Rust/WebAssembly boundary design, wasm-bindgen or web-sys 
 
 # Wasm Rust expert
 
+**For web features in a Rust/Wasm app, consult Google's Modern Web Guidance skill (`modern-web-guidance`) first.**
+AI agents often reproduce 2019-era patterns even when a current web API provides the requested
+behavior. Check what the project's supported browsers provide before designing a Wasm export.
+Use the native API where it fits and keep shared application computation in Rust.
+
 ## Overview
 
 Use this skill to take a Rust-to-WebAssembly request from target selection through
@@ -17,12 +22,9 @@ for version-sensitive behavior; local books add concepts and worked examples whe
 
 ## Modern Web Guidance
 
-Before adding a Rust dependency or Wasm export for a web feature, consult Google's
-`$modern-web-guidance:modern-web-guidance`. Check what the project's supported browsers can
-already do. For example, to save an HTML canvas as a PNG, let the browser encode the canvas
-with [toBlob()](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob).
-The application can use the resulting image without passing pixels through Wasm.
-Keep computation that the application needs to share across native and web targets in Rust.
+To export an HTML canvas as a PNG, call
+[toBlob()](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob)
+on the rendered canvas. Open the image and check its dimensions against the canvas bitmap.
 
 Use the relevant guide for web API usage, accessibility, performance, and compatibility.
 For example, consult the Web Workers guidance when moving Rust computation off the main thread.
@@ -31,7 +33,7 @@ the application's types and checks at the call site. When asked to modernize a f
 use Google's modernization workflow on the frontend files. Exercise affected exports in their
 target host.
 
-For Rust toolchain or WASI questions, or when the plugin or guide is unavailable, use the
+For Rust toolchain or WASI questions, or when the skill or guide is unavailable, use the
 sources for the selected target in [references/topic_index.md](references/topic_index.md).
 
 ## Workflow

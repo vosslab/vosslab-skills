@@ -5,6 +5,11 @@ description: Use when strict TypeScript type design or compiler diagnosis is cen
 
 # TypeScript engineer
 
+**Consult Google's Modern Web Guidance skill (`modern-web-guidance`) first for client-side web work.**
+AI agents often reproduce 2019-era patterns that still pass a strict TypeScript check. Look up
+the requested behavior before designing the implementation. Use native HTML, CSS, or a web API
+when it supplies that behavior in the project's supported browsers.
+
 ## Overview
 
 Apply TypeScript-specific judgment to compiler diagnosis, type-level design, public contracts, and
@@ -13,21 +18,20 @@ type-check commands.
 
 ## Modern Web Guidance
 
-Before adding client-side state, an event listener, or a dependency, consult Google's
-`$modern-web-guidance:modern-web-guidance` for the behavior the user needs. Check whether
-native HTML, CSS, or a web API already provides it in the project's supported browsers.
-For a button that toggles a help popover, let HTML handle opening and dismissal with
-`popovertarget` and `popover`. Use strict TypeScript for application behavior the platform
-doesn't supply. For example, if a settings dialog should open only after a save succeeds,
-narrow the element before calling `showModal()`. See the
+For a help popover, pair a button's `popovertarget="help"` with `id="help" popover` on the
+help text. Activate the button with the keyboard and press Escape to verify dismissal.
+
+Use strict TypeScript for application state and typed calls to web APIs. For a settings dialog
+that opens after a successful save, narrow the element to `HTMLDialogElement` in the success
+handler and call `showModal()` when the dialog is closed. See the
 [local dialog example](references/type-narrowing.md#narrow-a-dialog-element).
 
 Use the relevant guide for accessibility, performance, security, and compatibility. When asked
-to modernize a folder or project, use Google's modernization workflow. Before removing a handler,
-check its callers and preserve any application behavior it also provides. For compiler-only
+to modernize a folder or project, use Google's modernization workflow. When moving a handler's
+UI behavior into HTML, check its callers and preserve its application logic. For compiler-only
 questions, use the TypeScript task routes below.
 
-If the plugin or guide is missing, or sources disagree, check the API specification
+If the skill or guide is missing, or sources disagree, check the API specification
 for behavior and MDN compatibility data for the project's browser targets. Offline, distinguish
 what type-checked, what ran in a browser, and which targets still need checking.
 
