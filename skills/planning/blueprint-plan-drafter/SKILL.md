@@ -10,7 +10,7 @@ description: Draft detailed coding plans for cross-module coordination, shared c
 Draft planning and progress documentation for detailed technical decisions and coordination.
 Honor explicit skill choices and let decision complexity determine the level of detail.
 
-Modest (`modest-plan-drafter`) differs from Blueprint in three ways.
+Medium (`medium-plan-drafter`) differs from Blueprint in three ways.
 
 - **Shorter.** It needs less documentation and fewer required details.
 - **Quicker.** It takes less time to investigate, draft, and review.

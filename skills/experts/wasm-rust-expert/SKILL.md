@@ -15,14 +15,31 @@ Keep Rust computation portable and make the browser adapter a narrow, typed boun
 Use current wasm-bindgen, Rust target, MDN WebAssembly, browser, and WASI documentation
 for version-sensitive behavior; local books add concepts and worked examples when present.
 
+## Modern Web Guidance
+
+Before adding a Rust dependency or Wasm export for a web feature, consult Google's
+`$modern-web-guidance:modern-web-guidance`. Check what the project's supported browsers can
+already do. For example, to save an HTML canvas as a PNG, let the browser encode the canvas
+with [toBlob()](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob).
+The application can use the resulting image without passing pixels through Wasm.
+Keep computation that the application needs to share across native and web targets in Rust.
+
+Use the relevant guide for web API usage, accessibility, performance, and compatibility.
+For example, consult the Web Workers guidance when moving Rust computation off the main thread.
+Wasm Rust Expert owns the exports, bindings, and module loading. TypeScript Engineer owns
+the application's types and checks at the call site. When asked to modernize a folder or project,
+use Google's modernization workflow on the frontend files. Exercise affected exports in their
+target host.
+
+For Rust toolchain or WASI questions, or when the plugin or guide is unavailable, use the
+sources for the selected target in [references/topic_index.md](references/topic_index.md).
+
 ## Workflow
 
 1. Classify the Wasm target and route the request.
 - Name the runtime: browser, WASI, embedded host, or another WebAssembly environment.
 - Name the integration surface: wasm-bindgen export, wasm-pack package, web-sys API,
   Canvas loop, JavaScript data exchange, target setup, or performance measurement.
-- Consult [references/topic_index.md](references/topic_index.md) for the default tools,
-  current-documentation route, and executable oracle.
 - Read [references/task_selection.md](references/task_selection.md) when Rust, TypeScript,
   Solid, or WebAssembly ownership needs a precise handoff.
 
@@ -56,9 +73,9 @@ for version-sensitive behavior; local books add concepts and worked examples whe
 6. Select current sources and close the loop.
 - Use the local corpus through [references/local_books.md](references/local_books.md) and
   [references/reference_survey.md](references/reference_survey.md) when it is available.
-- When the corpus is absent, follow [references/topic_index.md](references/topic_index.md)
-  to current wasm-bindgen, Rust target, MDN WebAssembly, browser, or WASI documentation and
-  execute the named native-versus-Wasm or browser oracle.
+- Resolve conflicting or dated advice with Rust and wasm-bindgen documentation for the
+  toolchain, or MDN and the relevant specification for the browser API and target browsers.
+  Offline, report which host and bindings you exercised and which support claims remain open.
 
 ## Implementation defaults
 
@@ -68,8 +85,6 @@ for version-sensitive behavior; local books add concepts and worked examples whe
 - Use `requestAnimationFrame` and a measured frame budget for Canvas or interactive rendering.
 - Use release builds, size profiling, and browser network inspection before selecting a size fix.
 - Use current Rust target and WASI documentation to choose a WASI target and runtime.
-- Read [references/topic_index.md](references/topic_index.md) for corpus-absent current sources
-  and a command or browser check that verifies each route.
 
 ## Quality bar
 

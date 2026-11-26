@@ -26,8 +26,6 @@ the runtime can open the gitignored local corpus directly.
 
 ## Current-documentation route
 
-Use the wasm-bindgen guide and MDN WebAssembly documentation for current APIs,
-WASI targets and runtimes, allocator choices, browser source maps, load-time
-measurement, and browser compatibility. The local books supply conceptual
-grounding and worked examples; the official documentation supplies current
-behavior.
+Use the wasm-bindgen guide for Rust bindings, Rust target and WASI runtime documentation for
+WASI, and MDN for browser APIs and compatibility. Use the books for the conceptual model and
+worked examples. [topic_index.md](topic_index.md) pairs each current source with a check.

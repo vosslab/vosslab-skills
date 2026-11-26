@@ -1,10 +1,8 @@
 # CSS topic index
 
-Choose the narrowest route that explains both the implementation and its visual
-proof. Read the linked committed guide first, then use one listed local source
-when the gitignored corpus is available. Source types and cautions live in
-[local_books.md](local_books.md); verified searches live in
-[reference_survey.md](reference_survey.md).
+Choose the row that matches the visual problem. Use its local example and verification step
+with the guidance for the CSS feature or UI pattern. For design ideas or the underlying CSS
+model, use [local_books.md](local_books.md) and the searches in [reference_survey.md](reference_survey.md).
 
 | Problem | Guide and local source | Verification move |
 | --- | --- | --- |
@@ -21,11 +19,37 @@ when the gitignored corpus is available. Source types and cautions live in
 | Repeated values or themes drift | [project_workflow.md](project_workflow.md); `references/local-only/css-technical/CSS_Custom_Properties_Guide-2021.md` | Inspect inherited token resolution, fallbacks, and each theme boundary. |
 | Dark theme looks like an inversion | [project_workflow.md](project_workflow.md); `references/local-only/css-technical/Dark_Mode_in_CSS_Guide-2020.md` | Compare semantic color roles and user preference behavior in both schemes. |
 | Fluid sizing or transform/filter function is unclear | [project_workflow.md](project_workflow.md); `references/local-only/css-technical/CSS_Functions_Guide-2020.md` | Inspect computed values at the contract's narrow and wide bounds. |
-| Overlay or tooltip needs anchored positioning | [project_workflow.md](project_workflow.md); `references/local-only/css-technical/CSS_Anchor_Positioning_Guide-2024.md` | Verify fallback placement, viewport edges, keyboard order, and support. |
+| Overlay or tooltip needs anchored positioning | [Anchored tooltip placement](#anchored-tooltip-placement); `references/local-only/css-technical/CSS_Anchor_Positioning_Guide-2024.md` | Verify fallback placement, viewport edges, keyboard order, and support. |
 | Centering depends on unknown content size | [project_workflow.md](project_workflow.md); `references/local-only/css-technical/Centering_in_CSS_Guide-2014.md` | Prefer grid or flexbox, then check both axes with short and long content. |
 | SVG needs responsive embedding or a fallback | [testing_and_oracles.md](testing_and_oracles.md); `references/local-only/css-technical/Responsive_Web_Design_with_HTML5_and_CSS-2022.md` and `references/local-only/css-technical/SVG_Fallbacks_Guide-2015.md` | Inspect each insertion mode, intrinsic size, fallback, and accessible name. |
 | SVG or CSS motion needs choreography | [testing_and_oracles.md](testing_and_oracles.md); `references/local-only/css-creative/SVG_Animations-2017.md` | Record normal and reduced-motion states and inspect transform origin. |
 | A secondary generated CSS or SVG example would help exploration | [task_selection.md](task_selection.md); `references/local-only/css-technical/CSS3_and_SVG_with_GPT-4-2024.md` | Rebuild the chosen idea from current primary docs and rendered evidence. |
 
-Use current MDN and CSS specifications whenever a source is thin, dated, or a
-browser-support decision controls the design.
+## Anchored tooltip placement
+
+Use a native help popover to try the placement with a keyboard. Its button supplies the anchor.
+In a form, put the help button beside the field's label, outside the label element.
+Browsers with native popovers can use the default centered placement when anchor positioning
+is unavailable. For older targets, keep essential instructions visible beside the field.
+
+```html
+<button type="button" popovertarget="format-tip">Date format</button>
+<span id="format-tip" popover>Enter the year, month, and day as YYYY-MM-DD.</span>
+```
+
+```css
+@supports (position-area: block-start) and (position-try-fallbacks: flip-block) {
+  #format-tip {
+    inset: auto;
+    margin: 0;
+    position-area: block-start;
+    position-try-fallbacks: flip-block;
+  }
+}
+```
+
+Place the button halfway down the viewport and press Enter. The hint should open above it.
+Move the button to the top edge and open it again. The hint should flip below and stay readable.
+Disable the CSS block and repeat. The native popover should open in the center and close with
+Escape in all three cases. For a tooltip with an arrow, see
+[Chrome's position-aware tooltip guide](https://developer.chrome.com/docs/modern-web-guidance/guides/ui-atoms/position-aware-tooltips).

@@ -80,5 +80,5 @@ outcomes in `css-creative/`, language mechanics in `css-technical/`.
 3. Run `rg -n -C 8 -F` with that term and bare path, then read the full
    surrounding section rather than copying an isolated match.
 4. Add a second source only when it clarifies a competing design choice.
-5. Use MDN, CSS specifications, and rendered target evidence when the corpus is
-   absent, thin, dated, or version-sensitive.
+5. Confirm the chosen technique against current CSS specifications and MDN compatibility data
+   for the target browsers. Use the rendered result to decide whether a workaround is needed.

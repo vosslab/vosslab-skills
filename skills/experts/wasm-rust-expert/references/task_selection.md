@@ -27,9 +27,9 @@ or calls browser APIs through web-sys or js-sys.
 - Collaborate across the boundary by defining Wasm exports here and implementing framework-side
   state or component behavior in the owning front-end skill.
 
-## Corpus-absent route
+## Verify the chosen target
 
 Start with [topic_index.md](topic_index.md), then consult the current wasm-bindgen guide,
 Rust target documentation, MDN WebAssembly, browser documentation, or WASI documentation for
 the selected runtime. Execute the route's native-versus-Wasm comparison, release build, or
-browser harness to confirm the recommendation without the local corpus.
+browser harness to confirm the recommendation.

@@ -1,4 +1,4 @@
-# Worked Modest plans
+# Worked Medium plans
 
 The first example uses the compact default for a quick fix. The second uses alternate headings
 to give a measured finding and a publication contract a visible place.
@@ -32,7 +32,7 @@ instructions.
 | --- | --- | --- | --- |
 | 1 | Restore the download | Correct the guide's link and open it once. | Students reach the current editable workbook. |
 
-*Plan created with `vosslab-skills:modest-plan-drafter`.*
+*Plan created with `vosslab-skills:medium-plan-drafter`.*
 ```
 
 ```markdown
@@ -68,5 +68,5 @@ the published guide and index URLs. Keep each guide's link paired with the works
 | 1 | Align worksheet links | Update the catalog and affected course guides. | Each guide points to its current worksheet. |
 | 2 | Refresh the index | Regenerate the index and check each updated listing. | The index agrees with the course guides. |
 
-*Plan created with `vosslab-skills:modest-plan-drafter`.*
+*Plan created with `vosslab-skills:medium-plan-drafter`.*
 ```

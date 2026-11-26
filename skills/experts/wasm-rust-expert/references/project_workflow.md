@@ -41,8 +41,8 @@ Wasm design note:
    startup or frame time.
 7. Grow the browser surface one verified export or API boundary at a time.
 
-## Corpus-absent route
+## Verify the project workflow
 
 Use [topic_index.md](topic_index.md) to select current wasm-bindgen, Rust target, MDN WebAssembly,
-browser, or WASI documentation when local books are absent. Execute a release wasm-pack build and
-the matching browser, runtime, or native-versus-Wasm oracle before accepting the workflow change.
+browser, or WASI documentation for the chosen host. Build with the project's release command
+and run the matching browser, runtime, or native-versus-Wasm check.

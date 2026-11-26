@@ -80,4 +80,4 @@ earns a mention by preventing drift.
 
 ## Related skills
 
-`blueprint-plan-drafter` and `modest-plan-drafter` write plans; this skill distills them.
+`blueprint-plan-drafter` and `medium-plan-drafter` write plans; this skill distills them.

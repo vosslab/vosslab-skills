@@ -13,6 +13,21 @@ accessible color design. Route measured contrast audits and palette repair to
 `color-accessibility-expert`; route interaction, task flow, and usability
 judgment to `ui-ux-engineer`.
 
+## Modern Web Guidance
+
+Before adding a layout workaround or measuring elements in script, consult Google's
+`$modern-web-guidance:modern-web-guidance` for the layout or interaction the user needs.
+Check whether native HTML or CSS provides it in the project's supported browsers. For an
+auto-growing textarea, try `field-sizing: content` and check its size when empty and when
+filled. Add scripted sizing only if a supported browser still needs it to meet the requirement.
+
+CSS Creative Expert owns layout, cascade, theming, motion, and verification of the rendered
+result. Look up the relevant guide for accessibility, rendering performance, and fallbacks.
+If the plugin or guide is unavailable, use MDN and the local topic index. Its
+[tooltip placement example](references/topic_index.md#anchored-tooltip-placement) shows how to
+check a fallback at the viewport edge. When asked to modernize a folder or project, use
+Google's modernization workflow to find and verify legacy patterns.
+
 ## Workflow
 
 1. Classify the request and choose a visible outcome.
@@ -45,8 +60,9 @@ judgment to `ui-ux-engineer`.
   [references/reference_survey.md](references/reference_survey.md). Use a
   focused guide for an exact feature, a broad book for its surrounding model,
   or secondary examples as idea sources.
-- Read the full surrounding section, then confirm evolving syntax, browser
-  support, and implementation details in MDN and the relevant CSS specification.
+- When a book and a guide disagree, check syntax and deprecations in the CSS specification
+  and compatibility in MDN for the project's target browsers. Offline, report the browsers
+  you tested and identify any support claim that still needs checking.
 
 5. Implement one coherent CSS slice.
 - Use grid or flexbox for page geometry, intrinsic sizing and logical properties

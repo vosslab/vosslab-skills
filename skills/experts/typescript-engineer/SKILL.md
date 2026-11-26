@@ -8,8 +8,28 @@ description: Use when strict TypeScript type design or compiler diagnosis is cen
 ## Overview
 
 Apply TypeScript-specific judgment to compiler diagnosis, type-level design, public contracts, and
-strict-safety refactoring. Use the target repository's rules, configuration, dependencies, and
-front-door commands as authority.
+strict-safety refactoring. Follow the project's compiler settings, dependency choices, and
+type-check commands.
+
+## Modern Web Guidance
+
+Before adding client-side state, an event listener, or a dependency, consult Google's
+`$modern-web-guidance:modern-web-guidance` for the behavior the user needs. Check whether
+native HTML, CSS, or a web API already provides it in the project's supported browsers.
+For a button that toggles a help popover, let HTML handle opening and dismissal with
+`popovertarget` and `popover`. Use strict TypeScript for application behavior the platform
+doesn't supply. For example, if a settings dialog should open only after a save succeeds,
+narrow the element before calling `showModal()`. See the
+[local dialog example](references/type-narrowing.md#narrow-a-dialog-element).
+
+Use the relevant guide for accessibility, performance, security, and compatibility. When asked
+to modernize a folder or project, use Google's modernization workflow. Before removing a handler,
+check its callers and preserve any application behavior it also provides. For compiler-only
+questions, use the TypeScript task routes below.
+
+If the plugin or guide is missing, or sources disagree, check the API specification
+for behavior and MDN compatibility data for the project's browser targets. Offline, distinguish
+what type-checked, what ran in a browser, and which targets still need checking.
 
 ## Workflow
 

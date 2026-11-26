@@ -121,5 +121,5 @@ Coverage: strong for a browser game; partial for general Wasm source debugging.
 
 The corpus gives only thin treatment to WASI, current allocator decisions,
 end-to-end loading metrics, browser source maps, and changing browser APIs.
-Use the wasm-bindgen guide and MDN WebAssembly documentation as primary sources
-for those decisions, then use the books for the stable concepts above.
+Use [topic_index.md](topic_index.md) to select the primary source for the target or browser API.
+The books supply the stable concepts above.

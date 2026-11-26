@@ -33,9 +33,9 @@ Measure the release artifact and use recorded results as the performance evidenc
 - Compare measurements against a stated budget and preserve the baseline with the command and environment.
 - Re-run native-versus-Wasm parity after bundle, allocation, or scheduling changes.
 
-## Corpus-absent route
+## Check current runtime behavior
 
 Follow [topic_index.md](topic_index.md) to current wasm-bindgen, Rust target, MDN WebAssembly,
-browser, or WASI documentation when local books are absent. Execute the native-versus-Wasm harness
+browser, or WASI documentation for the runtime under test. Execute the native-versus-Wasm harness
 and the relevant release-size, frame-time, browser-rendering, or runtime-output oracle to validate
 the recommendation with current tooling.

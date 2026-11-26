@@ -1,15 +1,15 @@
 ---
-name: modest-plan-drafter
+name: medium-plan-drafter
 description: Draft concise plans for bounded coding, teaching, research, writing, or organizational work. Use when clear goals, scope, and high-level milestones suffice; use blueprint-plan-drafter for detailed implementation planning.
 ---
 
-# Modest plan drafter
+# Medium plan drafter
 
 ## Purpose and routing
 
 Draft a lightweight implementation plan before execution. State what the work should accomplish
 and leave routine implementation choices to the implementer. Aim for roughly one page as a soft
-target. Modest fits quick fixes and bounded changes across a repository.
+target. Medium fits quick fixes and bounded changes across a repository.
 
 Use `blueprint-plan-drafter` when fundamental design choices or coordination require mapping out
 how to implement the work. Examples include changes to shared contracts, migrations, and
@@ -43,10 +43,10 @@ Keep the design proportional to demonstrated needs and established contracts. Fo
 consult [CODE_VERIFICATION.md](references/CODE_VERIFICATION.md) when robustness or verification
 affects the scope. Include checks in a milestone when the work calls for them.
 
-End every Modest plan with this exact Markdown line:
+End every Medium plan with this exact Markdown line:
 
 ```markdown
-*Plan created with `vosslab-skills:modest-plan-drafter`.*
+*Plan created with `vosslab-skills:medium-plan-drafter`.*
 ```
 
 ## Completion

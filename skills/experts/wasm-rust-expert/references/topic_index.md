@@ -16,12 +16,14 @@ and executable oracle. Use [reference_survey.md](reference_survey.md) and
 | Choose a WASI runtime or target | current WASI target and runtime capability model | Rust target docs and WASI docs | Compile a minimal module and run it in the selected runtime. |
 | Investigate browser memory or startup | host boundary, allocation, loading, and trace | MDN WebAssembly and browser devtools docs | Capture a performance or memory profile and record the measured value. |
 
-## Corpus-absent route
+## Verify the selected route
 
-Use this table when `references/local-only/` is absent. Open the named current source, build
-the smallest release artifact for the selected target, and run the table's oracle. Treat the
-observed native-versus-Wasm result, browser rendering result, runtime output, or measurement as
-the evidence for the next implementation step.
+Use the table's primary source for the toolchain or API in use. For example, when moving
+a Rust export into a Web Worker, consult the Web Workers API guidance for startup and messaging.
+Load the project's generated bindings in the worker. With `--target web`, await the generated
+initializer before calling an export. With `--target bundler`, import the exports through
+the project's configured Wasm loader. Compare the worker's result with the same native Rust
+fixture. See the [wasm-bindgen deployment guide](https://wasm-bindgen.github.io/wasm-bindgen/reference/deployment.html).
 
 ## Probe coverage
 

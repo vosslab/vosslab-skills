@@ -39,4 +39,4 @@ Heading rules: PLAN_HEADINGS.md. Worked examples: PLAN_TEMPLATE_EXAMPLE.md. -->
 
 <!-- Include when material decisions remain unresolved. -->
 
-*Plan created with `vosslab-skills:modest-plan-drafter`.*
+*Plan created with `vosslab-skills:medium-plan-drafter`.*

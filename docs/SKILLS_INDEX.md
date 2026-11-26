@@ -20,7 +20,7 @@ Idea exploration and forward-looking coding or non-coding plans used before exec
 - [planning/ideonomy-plain/SKILL.md](../skills/planning/ideonomy-plain/SKILL.md): Expand, vary, invert, or recombine an idea with randomized ideonomy methods.
 - [planning/ideonomy-rich/SKILL.md](../skills/planning/ideonomy-rich/SKILL.md): Expand an idea with randomized ideonomy methods and expressive monospace art.
 - [planning/make-goal/SKILL.md](../skills/planning/make-goal/SKILL.md): Distill an existing plan file into a concise outcome-only goal for Codex `/goal` or any agent.
-- [planning/modest-plan-drafter/SKILL.md](../skills/planning/modest-plan-drafter/SKILL.md): Draft concise plans for bounded coding, teaching, research, writing, or organizational work.
+- [planning/medium-plan-drafter/SKILL.md](../skills/planning/medium-plan-drafter/SKILL.md): Draft concise plans for bounded coding, teaching, research, writing, or organizational work.
 
 ## Management
 
