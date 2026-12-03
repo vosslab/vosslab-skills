@@ -103,6 +103,19 @@ they are. Neither counts as human testing of this checklist.
   arithmetic average. Median: the middle ordered value.` Parallel definitions aid comparison;
   forced variation adds no precision. This is a tool-input correction, not reader testing or
   independent detector validation.
+- **Bronsdon's [claim and structure revision](https://github.com/conorbronsdon/avoid-ai-writing/tree/9ecb3b610b7390b38e2ad0614166d1556160a979)
+  and [audit/preservation revision](https://github.com/conorbronsdon/avoid-ai-writing/tree/69a0b836db4e86feb2d116c39d886ae5a8e80e25)**
+  (editorial guidance, internal audits, and documented tool limits): C02/C03 ask whether a label
+  is clear and a no-cost promise is supported; C12 checks real prerequisites, not whether independent
+  examples can swap. C16 keeps a named source's documented limits. C19 checks omissions, approximation,
+  and modal scope because mechanical warnings can miss deleted claims or flag equivalent bounds.
+  Constructed keep-as-is cases: `The register does not name the owner` states an evidence boundary;
+  `In this sample, the method reduced runtime without changing the recorded outputs` may stay only
+  when both measurements support it. Keep `about 40` if it is approximate. These are proposed
+  editing decisions, not human testing. The audits use old-model and confounded register samples;
+  more school-ELL low-diversity flags did not imply a higher composite-score rate. They establish
+  neither present-day authorship cues nor benefits for Neil's prose. Existing C08/C14 already keep
+  meaningful contrasts and effective punctuation; no new quotas or bans follow.
 - **Simon Willison, [LLM cliche highlighter](https://tools.simonwillison.net/llm-cliche-highlighter)**
   (pattern matcher): inspect repeated openers and sentence frames, staged reveals, stacked
   questions, and negation chains. Matches can also reflect intentional teaching, technical lists,

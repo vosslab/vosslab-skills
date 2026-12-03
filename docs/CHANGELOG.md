@@ -1,3 +1,12 @@
+## 2026-11-30
+
+### Fixes and Maintenance
+
+- Refined humanizer C02/C03/C12/C16/C19 for defined labels, supported no-cost claims,
+  actual argument dependencies, documented source limits, and omitted or qualified claims.
+  Added pinned-source limits and constructed keep-as-is cases. Existing contrast and punctuation
+  exceptions remain; no detector quota, new pattern ID, or reader-validation claim was added.
+
 ## 2026-11-26
 
 ### Fixes and Maintenance

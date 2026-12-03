@@ -1,6 +1,6 @@
 {
 	"name": "vosslab-skills",
-	"version": "26.8.0",
+	"version": "26.12.0",
 	"type": "module",
 	"private": true,
 	"scripts": {

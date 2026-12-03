@@ -28,7 +28,8 @@ edit that fixes it. Keep passages that already work.
   that supports each claim? Say what was measured, compared, or inferred when the distinction
   matters. Replace `research shows` with a checked source and what it found. Keep roadmap text
   and parallel methods if they help readers navigate. Don't invent a gap to fill a research
-  introduction template, or a causal explanation to connect two findings.
+  introduction template, or a causal explanation to connect two findings. Check missing prerequisites
+  and promised progressions; independent examples may legitimately swap without weakening an argument.
   Basis: [Zonder Labs](checklist-sources.md#clarity-and-structure) and
   [McDonald on peer review](checklist-sources.md#voice-and-human-judgment). The wiki's
   revision-practices guide has the research-introduction studies.
@@ -44,7 +45,10 @@ edit that fixes it. Keep passages that already work.
   estimator is resistant to outliers, say so when that helps. Keep `robust estimation` as an
   established term. Drop `highlighting its potential` if it adds no finding; keep a clause that
   explains an effect the evidence supports. Repeat a precise name for the same object rather
-  than rotating synonyms. Keep `serves as` if a temporary role differs from identity.
+  than rotating synonyms. Keep `serves as` if a temporary role differs from identity. Define a label
+  when the intended reader needs it. For `without sacrificing quality`, check what quality means and
+  what supports the guarantee; keep a bounded, evidenced result or literal data/state clause. Flag
+  unsupported guarantees rather than inventing a mechanism or replacing them with vague praise.
   Basis: [Zonder Labs](checklist-sources.md#clarity-and-structure) and
   [pattern catalogs](checklist-sources.md#pattern-tools).
 - [ ] **C08-C11, C13-C16, C21-C22: Check what each repeated form does.** Read adjacent
@@ -55,7 +59,9 @@ edit that fixes it. Keep passages that already work.
   the source layout before treating a list separator in extracted text as a prose dash. Keep the
   writer's em dashes, Oxford commas, and other punctuation unless there is a specific style or
   reading problem. Give the reader the current decision rather than draft history unless a change
-  matters to them. Clear draft markers and verify references.
+  matters to them. Clear draft markers and verify references. Keep a checked statement of what a
+  named source omits; an evidence boundary is not chatbot residue. Its silence does not establish
+  a likely biography, cause, or mechanism.
   Basis: [Willison and Bronsdon](checklist-sources.md#pattern-tools),
   [Powell and Pew](checklist-sources.md#punctuation-and-prevalence), and the
   [Vinitsky discussion](checklist-sources.md#clarity-and-structure).
@@ -68,7 +74,9 @@ edit that fixes it. Keep passages that already work.
   `may` becoming `does` and a warranted `does` becoming `might`. Keep an association distinct
   from a cause, an option from a requirement, and an overdue task from a new deadline. Check
   that a citation still supports, contrasts with, or gives context for the same claim. Verify
-  newly added plans or examples; get approval for substantive changes outside the request.
+  newly added plans or examples; get approval for substantive changes outside the request. Check
+  omitted claims, numeric approximation, and which predicate a modal qualifies even after a tool
+  reports no warning. An equivalent bound or authorized correction need not restore the old tokens.
   Basis: [Abdulhai et al. and Baradziej](checklist-sources.md#meaning-and-certainty).
 - [ ] **C23-C24, E24, E28: Separate a match, an editing finding, and a decision.** A
   highlighter match is a place to read. A classifier score does not establish writing quality,

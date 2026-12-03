@@ -35,8 +35,8 @@ AI-like prose. Apply the same editing checks to your own user-facing writing.
 
 - Use `5pm`, `9am`, and `5:30pm` in subject lines and body text. Keep that format when editing his
   drafts: lowercase, no spaces or periods, and no zero minutes on whole hours.
-- Use `today at 5pm` when the day is clear. Add a date such as `Nov 18` when readers need it. Keep
-  exact dates, times, and time zones where precision matters, and follow any specified style guide.
+- [ ] Use compact dates: `Wed, Dec 9`. Abbreviate day and month names; never spell them out, and never put a period after the month. Include the year only when needed. Preserve the underlying date and any necessary time zone.
+- [ ] Use `today at 5pm` when the day is clear. Add a date such as `Wed, Dec 9` when readers need it.
 
 ## References
 
