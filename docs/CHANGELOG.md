@@ -1,3 +1,10 @@
+## 2026-12-05
+
+### Fixes and Maintenance
+
+- Ask README authors to describe the project in the opening paragraph without commands or
+  marketing taglines.
+
 ## 2026-11-30
 
 ### Fixes and Maintenance

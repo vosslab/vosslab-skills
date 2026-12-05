@@ -30,7 +30,8 @@ Resolve every template placeholder before delivery.
 
 - Use one H1 for the project name, followed by a plain-prose opening paragraph of at most 250
   characters. State purpose, audience or use case, main benefit, and a distinguishing detail when
-  space allows. Put links, badges, code, URLs, and setup after that paragraph.
+  space allows. Describe the project in declarative language, avoiding commands and marketing
+  taglines. Put links, badges, code, URLs, and setup after that paragraph.
 - Establish purpose and the strongest available proof before `Quick start`.
 - Give a verified install/run path that reaches a meaningful result, plus one representative example
   and expected behavior when useful.
