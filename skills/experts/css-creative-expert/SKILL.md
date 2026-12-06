@@ -63,6 +63,8 @@ Google's modernization workflow to find and verify legacy patterns.
   [references/reference_survey.md](references/reference_survey.md). Use a
   focused guide for an exact feature, a broad book for its surrounding model,
   or secondary examples as idea sources.
+- Check [references/bluesky_css_guides.md](references/bluesky_css_guides.md) for
+  topic-specific guides, worked examples, and what to verify before reusing them.
 - When a book and a guide disagree, check syntax and deprecations in the CSS specification
   and compatibility in MDN for the project's target browsers. Offline, report the browsers
   you tested and identify any support claim that still needs checking.

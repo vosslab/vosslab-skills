@@ -1,0 +1,4 @@
+interface:
+  display_name: "Map and Figure Expert"
+  short_description: "Design clear, accurate maps and data figures"
+  default_prompt: "Use $map-figure-expert to design or review a map or data figure and verify the final export."

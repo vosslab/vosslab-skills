@@ -6,6 +6,19 @@
   readers can get a feel for a project. Include full-size links and standalone embeds for dense views.
 - Ask README authors to describe the project in the opening paragraph without commands or
   marketing taglines.
+### Additions and New Features
+
+- Added Map and Figure Expert for map and chart selection, honest uncertainty, accessible
+  captions, and final-size verification, with source-backed examples.
+- Added a topic-based reading list of Bluesky-sourced CSS guides and demos to CSS Creative Expert,
+  with compatibility caveats, fallbacks, and checks to run before reusing each technique.
+
+### Fixes and Maintenance
+
+- Added an experimental CSS Linked Parameters review case covering browser support, changing
+  syntax, per-instance rendering, and icon identity in fallbacks.
+- Added source-backed coefficient-plot checks to distinguish marginal and adjusted comparisons,
+  label residualized axes, and avoid treating adjusted rankings as causal importance.
 
 ## 2026-11-30
 

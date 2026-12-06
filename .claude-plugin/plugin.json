@@ -1,7 +1,7 @@
 {
   "name": "vosslab-skills",
   "description": "Reusable workflow skills for refactoring plans, code review, repository maintenance, and education content production.",
-  "version": "26.11.0",
+  "version": "26.12.0",
   "author": {
     "name": "Neil Voss",
     "email": "prof.neil.voss@gmail.com",
@@ -38,6 +38,7 @@
     "./skills/experts/geometry-expert",
     "./skills/experts/glass-expert",
     "./skills/experts/hic-human-interact-expert",
+    "./skills/experts/map-figure-expert",
     "./skills/experts/openscad-3d-printing-expert",
     "./skills/experts/podman-expert",
     "./skills/experts/postgresql-expert",
