@@ -77,8 +77,9 @@ Refresh on every run:
 
 Prune stale images after embedding:
 - Build the set of `docs/screenshots/*.webp`, legacy `docs/screenshots/*.png`, and GIF paths still
-  referenced by a live embed
-  in `README.md` or any `docs/` file.
+  referenced by a live embed in `README.md` or any `docs/` file. Count Markdown image destinations
+  (including linked previews) and HTML `<img src>` values. Resolve them relative to the document
+  that contains the embed before comparing paths.
 - Remove every managed WebP, legacy PNG, or GIF outside that set as a filesystem change after
   confirming that it has no live embed and is not a `reference_` image. Record the
   removed paths in the current-run verification receipt.
@@ -114,8 +115,9 @@ Apply an age rule each run:
 
 ## Embed syntax
 
-Use a relative Markdown image link. The path is relative to the file that
-contains the embed.
+Resolve all image sources and full-size links relative to the file that contains the embed.
+Use descriptive alt text that names the visible state or result. Use a standalone Markdown image
+for a single view, a dense or wide figure, or a view left over after pairing.
 
 From `README.md` at the repo root, static and animated images use the same syntax:
 
@@ -137,10 +139,46 @@ For a nested file, compute the path from that document's parent directory to
 ![Main window showing the toolbar and canvas](../screenshots/main_window.webp)
 ```
 
-Every embed requires descriptive alt text that names what the screenshot shows.
-Write alt text as a short phrase that names the visible state or demonstrated result.
+### Side-by-side previews
 
-Good alt text: `Main window showing the toolbar and canvas`
+Prefer two columns to give readers a feel for a project through several legible previews. Show
+different screens, scenes, or outputs that are worth browsing together. Link each preview to the
+same file at full size and give it a short visible label. Add a caption or a named source-file link
+when it helps readers understand or reuse the output.
+Place shared legends and recipe links beside the group. Check desktop and phone widths in the
+target renderer. Use standalone Markdown images when the table crowds labels, hides detail, or
+is unsupported by the target.
+
+Use a GitHub Flavored Markdown pipe table for a comparison or sequence with meaningful column
+headers. Introduce the reading order when it matters. Keep each row on one source line.
+
+```markdown
+Read left to right to follow chromosomes from condensation to alignment.
+
+| Before alignment | At the metaphase plate |
+| --- | --- |
+| [![Two condensed chromosomes inside a nuclear envelope](docs/screenshots/mitosis_prophase.webp)](docs/screenshots/mitosis_prophase.webp)<br>**Prophase**<br>Replicated chromosomes condense inside the nucleus. | [![Centromeres aligned between two spindle poles](docs/screenshots/mitosis_metaphase.webp)](docs/screenshots/mitosis_metaphase.webp)<br>**Metaphase**<br>Centromeres align at the metaphase plate. |
+```
+
+For browsing screens, scenes, or outputs, use a captioned HTML gallery when the target permits layout
+tables and renders the markup. Choose a preview width that fits the document and the images.
+
+```html
+<table>
+  <tr>
+    <td width="50%">
+      <a href="docs/screenshots/summary_slide.webp">
+        <img src="docs/screenshots/summary_slide.webp" width="400" alt="Summary slide with poster, plot, and review scores">
+      </a><br><strong>Movie summary</strong>
+    </td>
+    <td width="50%">
+      <a href="docs/screenshots/guidance_slide.webp">
+        <img src="docs/screenshots/guidance_slide.webp" width="400" alt="Slide with a recommended age and an overview for parents">
+      </a><br><strong>Content guidance</strong>
+    </td>
+  </tr>
+</table>
+```
 
 ## Managed screenshot block
 
@@ -177,31 +215,32 @@ block, and keeps both sentinel lines exactly as written:
 
 - The begin sentinel is exactly `<!-- screenshots:begin (managed by screenshot-docs) -->`.
 - The end sentinel is exactly `<!-- screenshots:end -->`.
-- screenshot-docs owns everything between the sentinels and rewrites it each run.
-- Keep one embed per line, each `![alt](path)`, with a blank line before the
-  begin sentinel and after the end sentinel.
+- screenshot-docs owns everything between the sentinels. Keep the existing layout, order,
+  labels, and captions for views that still apply.
+- Leave a blank line before the begin sentinel and after the end sentinel. Give each table its
+  own blank line on both sides so renderers recognize the table inside the managed block.
 
 ### Idempotent replace
 
-Find the two sentinels and rewrite the inner lines. Running this twice with the
-same captures yields identical output, so a repeat run is a no-op:
+Find the two sentinels and replace their inner lines with the complete rendered block content.
+For a table, include the surrounding blank lines in `block_content`. The same block content yields
+the same document on a repeat run.
 
 ```python
 import re
 
 begin = "<!-- screenshots:begin (managed by screenshot-docs) -->"
 end = "<!-- screenshots:end -->"
-embeds = "\n".join(embed_lines)  # each line is "![alt](docs/screenshots/<slug>.webp)"
-new_block = f"{begin}\n{embeds}\n{end}"
-pattern = re.compile(re.escape(begin) + r".*?" + re.escape(end), re.DOTALL)
-readme_text = pattern.sub(new_block, readme_text)
+new_block = f"{begin}\n{block_content}\n{end}"
+pattern = re.compile(rf"^{re.escape(begin)}\n.*?^{re.escape(end)}$", re.MULTILINE | re.DOTALL)
+readme_text = pattern.sub(lambda match: new_block, readme_text)
 ```
 
 ### Repeat-run and fallback behavior
 
 - Repeat run with the same views: the block content matches, so the file is unchanged.
-- New or updated view: the matching embed line changes; the rest of the block stays.
-- Removed view: drop its embed line from the block and prune its WebP (see
+- New or updated view: update the affected cell or standalone embed, keeping the other views in order.
+- Removed view: drop its cell or standalone embed, then use the live-reference check before pruning (see
   "Freshness and pruning").
 - Headless or unavailable capture environment: leave the existing block and project
   documentation unchanged, then add a Known-gaps line to the verification report. An
@@ -209,8 +248,8 @@ readme_text = pattern.sub(new_block, readme_text)
 
 ## Screenshots section in README
 
-Place a "Screenshots" section in `README.md` near the top, after the intro
-paragraph and before setup or usage sections.
+Place the proof section in `README.md` after the intro paragraph and before setup or usage.
+Use a heading that describes what the images show.
 
 Example structure:
 
@@ -219,9 +258,11 @@ Example structure:
 
 Brief intro paragraph here.
 
-## Screenshots
+## Explore the editor
 
+<!-- screenshots:begin (managed by screenshot-docs) -->
 ![Main window showing the toolbar and canvas](docs/screenshots/main_window.webp)
+<!-- screenshots:end -->
 
 ## Installation
 ...

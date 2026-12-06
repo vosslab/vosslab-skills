@@ -7,7 +7,8 @@ after this paragraph.]
 
 [Optional: meaningful badges, a verified live-demo link, or a one-line project status.]
 
-[Optional for a visual project: keep this managed block for screenshot-docs.]
+[Optional for a visual project: introduce a few views that give readers a feel for the project.
+Use a project-specific heading and keep the managed block for screenshot-docs.]
 
 <!-- screenshots:begin (managed by screenshot-docs) -->
 <!-- screenshots:end -->

@@ -2,6 +2,8 @@
 
 ### Fixes and Maintenance
 
+- Teach `readme-docs` and `screenshot-docs` to show several views in compact image tables so
+  readers can get a feel for a project. Include full-size links and standalone embeds for dense views.
 - Ask README authors to describe the project in the opening paragraph without commands or
   marketing taglines.
 

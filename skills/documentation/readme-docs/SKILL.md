@@ -59,8 +59,13 @@ Resolve every template placeholder before delivery.
 
 ## Managed visuals
 
-When the project has a visual interface/output or the user requests screenshots, include this exact
-empty block for `screenshot-docs`:
+For visual projects, choose a few distinct views that together give newcomers a feel for the
+project. Show what it looks like to use, what it makes, or the range of work it supports. Put the
+gallery before `Quick start` under a project-specific heading. Use a full-width overview when it
+helps readers understand the individual views.
+
+For visual projects and screenshot requests, preserve any existing managed block. If none exists,
+insert this exact empty block for `screenshot-docs`:
 
 ```markdown
 <!-- screenshots:begin (managed by screenshot-docs) -->

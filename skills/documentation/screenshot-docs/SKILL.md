@@ -16,10 +16,9 @@ This skill may write WebP/GIF assets, managed screenshot-block contents, and cap
 in the target repository's established support location. Treat application implementation as
 read-only. Prepare a changelog-ready handoff after capture.
 
-In a docset refresh, `readme-docs` first creates the empty managed block; this skill then captures
-and replaces only the lines between its sentinels. Read
-[`references/embedding.md`](references/embedding.md) for the exact idempotent format, relative-path
-rules, alt text, freshness, and pruning behavior.
+In a docset refresh, `readme-docs` reserves the managed block. This skill captures and updates only
+the lines between its sentinels. Read [`references/embedding.md`](references/embedding.md) for
+gallery and standalone layouts, relative paths, alt text, repeatable updates, and pruning.
 
 ## Workflow
 
@@ -27,7 +26,8 @@ rules, alt text, freshness, and pruning behavior.
    with [`references/detection.md`](references/detection.md).
 2. Choose WebP, a short GIF, or both with
    [`references/capture_animation.md`](references/capture_animation.md). Use motion only when it
-   explains one compact interaction better than a stable frame.
+   explains one compact interaction better than a stable frame. Choose a few representative views
+   when they help readers get a feel for the project.
 3. Locate the exact managed block in approved README/docs targets. Establish the target and relative
    asset path before capture; preserve both sentinels on every rewrite.
 4. Capture through the matching route below and create a deterministic repository-owned harness
@@ -38,8 +38,8 @@ rules, alt text, freshness, and pruning behavior.
    file-size limits.
 6. Store stable descriptive ASCII slugs as `docs/screenshots/<slug>.webp` or
    `docs/screenshots/<slug>_demo.gif` so recapture updates the same asset.
-7. Rewrite managed blocks through the algorithm in `embedding.md`, computing asset paths relative to
-   each document.
+7. Choose the layout in `embedding.md` and update the managed block. Check preview legibility at
+   desktop and phone widths and open the document-relative image links.
 8. Re-capture managed views, identify unreferenced managed assets, and follow the target
    repository's approved cleanup workflow. Preserve `reference_` historical images.
 9. Return the assets, edited documents, capture harnesses, rerun commands, and verification results

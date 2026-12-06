@@ -30,7 +30,7 @@ Translate implementation details into a reader-facing promise:
 Match the promise with the strongest artifact already present or practical to create:
 
 - Interactive product: verified live link plus one focused workflow GIF.
-- Visual app: hero screenshot plus a caption explaining the meaningful state.
+- Visual app: compact gallery of views that show what using the app feels like.
 - CLI: command, representative input, and readable output together.
 - Generator or converter: before-and-after artifacts or a compact transformation table.
 - Library: a small example whose return value demonstrates the central abstraction.
@@ -39,6 +39,12 @@ Match the promise with the strongest artifact already present or practical to cr
 - Multi-package repo: a decision guide explaining which package serves each need.
 - Infrastructure or developer tool: the pain point, integration point, and verified time
   or complexity saved.
+
+Give readers a feel for the project with a few views worth browsing together. A map editor might
+show its canvas, a finished map, and a close-up of a dense neighborhood. A converter might show
+sample outputs from different inputs. Side-by-side views also work for comparisons and sequences.
+Give a wide overview or detail-heavy figure its own space. Hand the chosen views to
+`screenshot-docs` for embedding.
 
 Give the proof a project-specific heading when that improves the story. Examples:
 

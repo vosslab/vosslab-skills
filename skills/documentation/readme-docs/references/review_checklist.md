@@ -21,6 +21,8 @@ multi-package repositories.
 
 - Does an app or game offer a verified live link when one exists?
 - Does a visual product show its interface or output near the top?
+- Do the previews together give readers a feel for the project, with clear labels and enough room
+  to see what each view shows?
 - Does an output-producing tool explain or show what it creates?
 - Are capabilities framed as user outcomes rather than internal modules?
 - Would a short GIF explain a key interaction better than multiple static images?
