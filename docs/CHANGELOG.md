@@ -1,3 +1,12 @@
+## 2026-12-07
+
+### Fixes and Maintenance
+
+- Refined humanizer C03/C05/C14 to keep factual concessions and supported connections,
+  review single significance glosses in context, and check destination rendering before
+  changing line breaks. Added pinned-source limits and constructed keep-as-is examples;
+  no authorship cue, reader-validation claim, or punctuation quota was added.
+
 ## 2026-12-05
 
 ### Fixes and Maintenance

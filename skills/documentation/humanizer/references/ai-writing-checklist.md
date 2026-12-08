@@ -49,6 +49,11 @@ edit that fixes it. Keep passages that already work.
   when the intended reader needs it. For `without sacrificing quality`, check what quality means and
   what supports the guarantee; keep a bounded, evidenced result or literal data/state clause. Flag
   unsupported guarantees rather than inventing a mechanism or replacing them with vague praise.
+  For C03, keep a factual concession or warranted uncertainty while checking any attached claim of
+  wider historical importance or influence on a debate. Retain a documented connection; flag an
+  unsupported one rather than inventing a history or discussion. For C05, read a single trailing
+  significance clause as well as repeated ones. Keep a supported interpretation, concrete consequence,
+  or literal action; an abstract noun or participle alone does not make the clause empty.
   Basis: [Zonder Labs](checklist-sources.md#clarity-and-structure) and
   [pattern catalogs](checklist-sources.md#pattern-tools).
 - [ ] **C08-C11, C13-C16, C21-C22: Check what each repeated form does.** Read adjacent
@@ -61,7 +66,9 @@ edit that fixes it. Keep passages that already work.
   reading problem. Give the reader the current decision rather than draft history unless a change
   matters to them. Clear draft markers and verify references. Keep a checked statement of what a
   named source omits; an evidence boundary is not chatbot residue. Its silence does not establish
-  a likely biography, cause, or mechanism.
+  a likely biography, cause, or mechanism. For C14, check how the destination renders single newlines
+  before removing hard wraps. Keep intentional verse or address lines, explicit hard breaks, code,
+  tables, and ordinary Markdown source wrapping that already displays correctly.
   Basis: [Willison and Bronsdon](checklist-sources.md#pattern-tools),
   [Powell and Pew](checklist-sources.md#punctuation-and-prevalence), and the
   [Vinitsky discussion](checklist-sources.md#clarity-and-structure).

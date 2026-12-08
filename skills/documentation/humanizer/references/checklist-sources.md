@@ -116,6 +116,19 @@ they are. Neither counts as human testing of this checklist.
   more school-ELL low-diversity flags did not imply a higher composite-score rate. They establish
   neither present-day authorship cues nor benefits for Neil's prose. Existing C08/C14 already keep
   meaningful contrasts and effective punctuation; no new quotas or bans follow.
+- **Bronsdon's [trailing-significance/layout revision](https://github.com/conorbronsdon/avoid-ai-writing/tree/b9aba8d1134dc85d37656293fb43e426365f6716)
+  and [evidence-connection revision](https://github.com/conorbronsdon/avoid-ai-writing/tree/76f901c5eb8be037b7c2701c81bd210c5bd33945)**
+  (editorial guidance and documented matcher limits): C03 keeps factual concessions and documented
+  historical or debate connections while flagging unsupported significance. C05 reviews what even
+  one trailing gloss adds, not its grammar alone. C14 checks whether single newlines actually display.
+  The cited participle study counts a broader construction, not this significance subtype; the new
+  matcher has zero authorship weight, and the layout controls are nonrandom. Neither revision tests
+  reader benefit or this author's voice. These are proposed editing decisions, not human testing.
+  Constructed cases: keep `Though use was limited, the county kept the bridge open until 1974` when
+  those facts are supplied; keep `The patch fixes the race, ensuring that two workers never claim
+  the same job` when the mechanism supports it. Keep address line breaks, but leave soft-wrapped
+  Markdown alone when its renderer already joins the lines. Removing a participle or a newline is
+  not itself an improvement; preserve the supported claim and intended presentation.
 - **Simon Willison, [LLM cliche highlighter](https://tools.simonwillison.net/llm-cliche-highlighter)**
   (pattern matcher): inspect repeated openers and sentence frames, staged reveals, stacked
   questions, and negation chains. Matches can also reflect intentional teaching, technical lists,
