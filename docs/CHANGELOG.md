@@ -2,9 +2,9 @@
 
 ### Fixes and Maintenance
 
-- Updated the installed book-to-markdown skill examples to match the current
-  `extract/`, `cleanup/`, and `audit/` tool layout, with outputs anchored to the
-  selected per-book work directory and source archiving limited to preview guidance.
+- Limit the book-to-Markdown skill to source inspection, conversion, repair,
+  and validation commands with explicit file arguments. The separate corpus
+  skill owns file naming, staging, publication, and source archiving.
 
 ## 2026-12-07
 

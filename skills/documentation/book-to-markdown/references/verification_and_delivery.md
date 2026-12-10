@@ -1,41 +1,29 @@
-# Verification and delivery
+# Verification and audits
 
-## Delivery validation
+## Structural validation
 
-Set `book_repo`, `work_dir`, and `delivery_dir` as shown in the main skill before
-running these commands. The work directory holds all generated reports.
-
-```bash
-python3 "$book_repo/audit/validate_markdown_v2.py" "$delivery_dir" \
-  --json-report "$work_dir/book.delivery.json"
-```
-
-The current validator checks:
-
-- filename and one-year-per-title constraints
-- one canonical H1 and balanced fences
-- image residue and active HTML
-- ASCII and malformed active table blocks
-
-## Delivery prep
-
-Source archiving belongs to the separate corpus workflow. This generic workflow
-allows previewing an archive plan, but source moves must follow that workflow's
-authorization and staging rules:
+Run the commands from the [skill setup](../SKILL.md). Pass the generated
+Markdown as `candidate_file`. Use the legacy validator when a workflow
+calls for its additional checks. Both accept an optional `--json-report` path.
 
 ```bash
-python3 "$book_repo/audit/archive_processed_sources.py" "$source_root" --dry-run \
-  --json-report "$work_dir/book.archive.json"
+python3 -m audit.validate_markdown_v2 "$candidate_file"
+python3 -m audit.validate_markdown_delivery "$candidate_file"
 ```
 
-## Corpus audit before edits
+Review findings in context, especially title headings, fences, image
+residue, active HTML, ASCII characters, and malformed pipe blocks. Confirm
+meaningful text, math, and structure against representative source pages.
+
+## Content audits
+
+Pass the Markdown input to inspect as `audit_path` and supply explicit JSON
+report paths.
 
 ```bash
-python3 "$book_repo/audit/audit_markdown_duplication.py" "$delivery_dir" \
-  --json-report "$work_dir/audit.dup.json"
-python3 "$book_repo/audit/audit_markdown_residue.py" "$delivery_dir" \
-  --json-report "$work_dir/audit.residue.json"
+python3 -m audit.audit_markdown_duplication "$audit_path" --json-report "$duplication_json"
+python3 -m audit.audit_markdown_residue "$audit_path" --json-report "$residue_json"
 ```
 
-Use `--dedup` only when duplication is a confirmed content-level defect and keep
-the deduped review copy for approval.
+Use `--dedup` only for confirmed repeated content. Compare the separate
+copy with the source before adopting its changes.

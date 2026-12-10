@@ -8,9 +8,6 @@ preserved technical meaning, and recoverable decisions. Do not reproduce print
 layout, page numbers, image placement, or a browser-oriented linked table of
 contents.
 
-Use one book at a time. Existing converted corpora are calibration evidence, not
-authorization to batch-convert or rewrite them.
-
 ## Evidence loop
 
 For a new technical/scientific book, first measure a representative 6-30 page
@@ -28,16 +25,15 @@ inspection, not proof that either candidate should be copied wholesale. Confirme
 secondary-only content is inserted at the matching semantic location in the
 primary candidate.
 
-Run the whole book only after the sample supports the settings. Preserve the JSON
-reports and sidecars with the candidate output when their decisions need later
-explanation.
+Run the whole book after the sample supports the settings. Inspect JSON reports
+and removal sidecars when a pass changes content or structure.
 
 For self-contained HTML pages, compare plain Pandoc GFM with the bundled
 `semantic_markdown.lua` filter when site chrome, classed anchors, decorative
 images, or layout containers survive. Confirm that the filtered candidate keeps
 the article title/date, heading order, links, code, table cells, image alt text or
 nearby captions, and end references. Use `shift-headings=true` only when multiple
-chapter H1s must sit below the canonical title H1.
+chapter H1s belong below the book title.
 
 ## Recover flat EPUB hierarchy
 
@@ -79,79 +75,35 @@ and three unique prose-heavy technical controls.
 | Heading synthesis | only dotted multi-level numbered headings | Safely adds headings; all-caps and top-level `N. Title` overlap running heads and require judgment. |
 | Figure debris | >= 5 label atoms, figure context within 15 raw lines | 326 of 426 candidate runs had caption evidence. Re-measure code-heavy, uncaptioned, or nontechnical inputs. |
 
-The values in the table are corpus-derived defaults, not universal rules. Structural
+The values in the table are sample-derived defaults. Structural
 safeguards remain enabled in every experiment: do not select a pass by word count
 alone, do not remove arbitrary angle-bracket text, protect code/tables/lists, and
 retain a sidecar for every destructive pass.
 
-## Source selection and acquisition
+## Inspect PDF source pages
 
-Use this section before choosing the first conversion pass.
+Render the full original MediaBox to review reading order, glyphs, and
+tables. Poppler's default `pdftoppm` behavior without `-cropbox` uses
+the MediaBox. In PyMuPDF, passing `clip=page.mediabox` alone does not
+expand the active CropBox. Check MediaBox, CropBox, rotation, and render
+dimensions. Enlarge a region when its relevant marks are too small.
 
-- Verify tool choice with evidence, not defaults. For PDF runs: sample first, then
-  prefer raw text when it is usable.
-- Keep `book_repo` pointing at the standalone `book-to-markdown` checkout and run
-  scripts from that context.
-- For DjVu corroboration, use `djvutxt` as the text-presence probe before any
-  conversion.
-- For EPUB and HTML, start with Pandoc + `semantic_markdown.lua`; add `shift-headings=true`
-  only when chapter H1s must be moved under a canonical title.
-- For image-only EPUB or image-first rescue, use `epub_ocr.py` only with explicit
-  user approval.
+Register text coordinates to the raster before checking a glyph. Reopen
+the PDF, normalize rotation and CropBox to the MediaBox, then extract fresh
+coordinates, or verify an explicit transform against matching source
+anchors. Use the position as a guide and confirm content visually.
 
-## Conversion and cleanup details
+For positioned word reports, inspect
+`python3 tools/pdf_region_text.py --help`. The report lists word identifiers,
+extractor order, and words that cross the requested rectangle. Check the
+crossers in the full-page render and establish row or label associations from
+the source.
 
-Preferred standard path:
-
-```bash
-python3 "$book_repo/extract/pdf_raw_text_extraction_to_markdown.py" "$source_file" --output "$work_dir/book.raw.md" \
-  --json-report "$work_dir/book.extract.json"
-python3 "$book_repo/cleanup/clean_markdown.py" -i "$work_dir/book.raw.md" -o "$work_dir/book.clean.md"
-```
-
-Use bounded checks when calibrating:
-
-- `clean_markdown.py --lines 1200:1800`
-- `--skip figure-debris` to isolate image-caption effects
-- `--skip-running-heads` / `--skip-seams` / `--skip-page-numbers` / `--skip-heading-synthesis`
-- `--running-head-*` overrides only for short measured experiments
-
-For malformed active table-like blocks:
-
-```bash
-python3 "$book_repo/cleanup/wrap_malformed_tables.py" \
-  --input "$work_dir/book.clean.md" --output "$work_dir/book.tables-protected.md" \
-  --json-report "$work_dir/book.tables-protected.json"
-```
-
-For MathML residue:
-
-```bash
-python3 "$book_repo/cleanup/mathml_to_latex.py" --markdown "$work_dir/book.clean.md" --lines 120:180 --json-report "$work_dir/mathml.json"
-```
-
-## Verification and delivery
-
-Current delivery validation is `validate_markdown_v2.py`.
-
-```bash
-python3 "$book_repo/audit/validate_markdown_v2.py" "$delivery_dir" --json-report "$work_dir/book.delivery.json"
-```
-
-Before touching converted outputs, run:
-
-```bash
-python3 "$book_repo/audit/audit_markdown_duplication.py" "$delivery_dir" --json-report "$work_dir/duplication.json"
-python3 "$book_repo/audit/audit_markdown_residue.py" "$delivery_dir" --json-report "$work_dir/residue.json"
-```
-
-Source archiving belongs to the separate corpus workflow. For a generic preview only,
-the tool supports `--dry-run`; do not use `--move` unless that workflow explicitly
-assigns source archiving.
-
-```bash
-python3 "$book_repo/audit/archive_processed_sources.py" "$source_root" --dry-run --json-report "$work_dir/book.archive.json"
-```
+In a line-wrap split, join the two word parts and remove the wrapping
+hyphen. For a compound printed with a hyphen, retain the hyphen and remove
+only the break. Preserve the hyphen and spacing of suspended forms such as
+"human- and culture-dependent". If a float interrupts prose, restore the
+sentence and keep the printed caption or table with its reference.
 
 ## Read the audit trail
 
@@ -253,10 +205,8 @@ tags, or raw non-ASCII bytes. These removal checks do not prove quality by thems
 the source-page checks must show that semantic content survived. Attribute material
 word-count changes to reportable passes rather than enforcing a guessed percentage.
 
-Run `validate_markdown_v2.py` on the canonical file or flat delivery directory
-before delivery. A failure blocks delivery until its filename, duplicate-title,
-single-H1, ASCII, page-debris, image, active-tag, fence, or pipe-block issue is
-resolved. The validator complements rather than replaces the source-page checks.
+Run the [structural validators](verification_and_delivery.md) after
+repairing content. Use source-page checks to verify the resulting text.
 
 ## Known residual cases
 

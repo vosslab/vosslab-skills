@@ -64,7 +64,7 @@ Documentation creation, conversion, release notes, and visual capture.
 
 - [documentation/agents-md-fixer/SKILL.md](../skills/documentation/agents-md-fixer/SKILL.md): Trim bloated `AGENTS.md` files into concise pointers to canonical `docs/*.md` rules.
 - [documentation/arch-docs/SKILL.md](../skills/documentation/arch-docs/SKILL.md): Create or refresh `docs/CODE_ARCHITECTURE.md` and `docs/FILE_STRUCTURE.md` from repository evidence.
-- [documentation/book-to-markdown/SKILL.md](../skills/documentation/book-to-markdown/SKILL.md): Use when converting technical/scientific books from PDF, EPUB, HTML, DOCX, ODT, Markdown, or text into one page-free Markdown file per title.
+- [documentation/book-to-markdown/SKILL.md](../skills/documentation/book-to-markdown/SKILL.md): Use when converting technical or scientific books from PDF, EPUB, DjVu, HTML, DOCX, ODT, Markdown, or text into page-free Markdown.
 - [documentation/docset-updater/SKILL.md](../skills/documentation/docset-updater/SKILL.md): Refresh a repository's complete documentation set through the specialized documentation skills in dependency order, then audit unowned docs.
 - [documentation/humanizer/SKILL.md](../skills/documentation/humanizer/SKILL.md): Humanize text: strip AI-isms and add real voice.
 - [documentation/news-release-docs/SKILL.md](../skills/documentation/news-release-docs/SKILL.md): Create or refresh `docs/RELEASE_HISTORY.md` and `docs/NEWS.md` from the changelog, plus release-note input for `devel/make_release.py`.
