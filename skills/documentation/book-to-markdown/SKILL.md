@@ -17,14 +17,22 @@ measure -> hypothesize -> sample -> compare -> whole book -> verify
 
 ## Before you start
 
-Before calling any script, set:
+Before calling any script, choose absolute paths for the repository, working
+directory, source file, and (when needed) delivery directory. The following are
+examples; replace the work, source, and delivery paths with the paths for this
+book:
 
 ```bash
-book_repo="/absolute/path/to/book-to-markdown"
-export PYTHONPATH="$book_repo:$PYTHONPATH"
+: "${book_repo:?Set to the absolute path of the book-to-markdown checkout}"
+: "${work_dir:?Set to an absolute per-book working directory}"
+: "${source_file:?Set to the absolute path of the source book}"
+mkdir -p "$work_dir"
+cd "$book_repo"
+source source_me.sh
 ```
 
-Run from the `book-to-markdown` checkout with the repository tools and their dependencies.
+Run from the `book-to-markdown` checkout after sourcing `source_me.sh`; use the
+chosen work directory for outputs. Quote source and output paths in commands.
 
 ## Workflow split
 
@@ -32,7 +40,8 @@ Run from the `book-to-markdown` checkout with the repository tools and their dep
 - Choose source and pass by evidence.
 - Merge corroborating sources only when they add confirmed omissions.
 - Run conversion/cleanup with the smallest validated switch set.
-- Validate, archive, and report before delivery.
+- Validate and report before delivery. Source-book archiving is a separate action
+  that requires explicit user authorization; the generic workflow does not grant it.
 
 Use the referenced modules for detailed behavior:
 
@@ -41,25 +50,39 @@ Use the referenced modules for detailed behavior:
 - [Repair playbook](references/repair_playbook.md)
 - [Verification and delivery](references/verification_and_delivery.md)
 
-## Fast start (typical)
+## Fast start (PDF example)
 
 ```bash
-python3 "$book_repo/tools/pdf_raw_text_extraction_to_markdown.py" book.pdf --measure
+python3 "$book_repo/extract/pdf_raw_text_extraction_to_markdown.py" "$source_file" \
+  --measure --json-report "$work_dir/book.measure.json"
 ```
 
 Then:
 
 ```bash
-python3 "$book_repo/tools/pdf_raw_text_extraction_to_markdown.py" book.pdf -o /tmp/book.raw.md \
-  --json-report /tmp/book.extract.json
-python3 "$book_repo/tools/clean_markdown.py" -i /tmp/book.raw.md -o /tmp/book.clean.md
+python3 "$book_repo/extract/pdf_raw_text_extraction_to_markdown.py" "$source_file" \
+  --output "$work_dir/book.raw.md" --json-report "$work_dir/book.extract.json"
+python3 "$book_repo/cleanup/clean_markdown.py" \
+  --input "$work_dir/book.raw.md" --output "$work_dir/book.clean.md" \
+  --json-report "$work_dir/book.clean.json"
 ```
 
-If required by the evidence, validate and archive:
+Validate the candidate when ready:
 
 ```bash
-python3 "$book_repo/tools/validate_markdown_v2.py" /path/to/delivery-directory
-python3 "$book_repo/tools/archive_processed_sources.py" /path/to/book-root
+python3 "$book_repo/audit/validate_markdown_v2.py" "$delivery_dir"
 ```
+
+For this fast-start candidate, validate the generated file directly before it
+has been admitted to the delivery directory:
+
+```bash
+python3 "$book_repo/audit/validate_markdown_v2.py" \
+  "$work_dir/book.clean.md" --json-report "$work_dir/book.validation.json"
+```
+
+Source archiving is optional and is not part of fast-start. Only if separately
+authorized, follow the preview procedure in [Verification and delivery](references/verification_and_delivery.md);
+`--move` changes source-file locations.
 
 Do not create multiple canonical outputs for one title.

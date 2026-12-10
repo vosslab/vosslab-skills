@@ -1,3 +1,11 @@
+## 2026-12-10
+
+### Fixes and Maintenance
+
+- Updated the installed book-to-markdown skill examples to match the current
+  `extract/`, `cleanup/`, and `audit/` tool layout, with outputs anchored to the
+  selected per-book work directory and source archiving limited to preview guidance.
+
 ## 2026-12-07
 
 ### Fixes and Maintenance

@@ -29,8 +29,8 @@ djvutxt book.djvu | wc -w
 ```
 
 ```bash
-python3 "$book_repo/tools/epub_structure.py" book.epub \
-  --json-report /tmp/book.epub-structure.json
+python3 "$book_repo/extract/epub_structure.py" "$source_file" \
+  --json-report "$work_dir/book.epub-structure.json"
 ```
 
 Use repaired EPUB candidates only when class-text evidence is clear and compare against the original candidate before adopting structure edits.

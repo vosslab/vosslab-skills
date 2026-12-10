@@ -104,9 +104,9 @@ Use this section before choosing the first conversion pass.
 Preferred standard path:
 
 ```bash
-python3 "$book_repo/tools/pdf_raw_text_extraction_to_markdown.py" book.pdf -o /tmp/book.raw.md \
-  --json-report /tmp/book.extract.json
-python3 "$book_repo/tools/clean_markdown.py" -i /tmp/book.raw.md -o /tmp/book.clean.md
+python3 "$book_repo/extract/pdf_raw_text_extraction_to_markdown.py" "$source_file" --output "$work_dir/book.raw.md" \
+  --json-report "$work_dir/book.extract.json"
+python3 "$book_repo/cleanup/clean_markdown.py" -i "$work_dir/book.raw.md" -o "$work_dir/book.clean.md"
 ```
 
 Use bounded checks when calibrating:
@@ -119,15 +119,15 @@ Use bounded checks when calibrating:
 For malformed active table-like blocks:
 
 ```bash
-python3 "$book_repo/tools/wrap_malformed_tables.py" \
-  --input /tmp/book.clean.md --output /tmp/book.tables-protected.md \
-  --json-report /tmp/book.tables-protected.json
+python3 "$book_repo/cleanup/wrap_malformed_tables.py" \
+  --input "$work_dir/book.clean.md" --output "$work_dir/book.tables-protected.md" \
+  --json-report "$work_dir/book.tables-protected.json"
 ```
 
 For MathML residue:
 
 ```bash
-python3 "$book_repo/tools/mathml_to_latex.py" --markdown book.md --lines 120:180 --json-report /tmp/mathml.json
+python3 "$book_repo/cleanup/mathml_to_latex.py" --markdown "$work_dir/book.clean.md" --lines 120:180 --json-report "$work_dir/mathml.json"
 ```
 
 ## Verification and delivery
@@ -135,21 +135,22 @@ python3 "$book_repo/tools/mathml_to_latex.py" --markdown book.md --lines 120:180
 Current delivery validation is `validate_markdown_v2.py`.
 
 ```bash
-python3 "$book_repo/tools/validate_markdown_v2.py" /path/to/delivery-directory --json-report /tmp/book.delivery.json
+python3 "$book_repo/audit/validate_markdown_v2.py" "$delivery_dir" --json-report "$work_dir/book.delivery.json"
 ```
 
 Before touching converted outputs, run:
 
 ```bash
-python3 "$book_repo/tools/audit_markdown_duplication.py" /path/to/delivery-dir --json-report /tmp/duplication.json
-python3 "$book_repo/tools/audit_markdown_residue.py" /path/to/delivery-dir --json-report /tmp/residue.json
+python3 "$book_repo/audit/audit_markdown_duplication.py" "$delivery_dir" --json-report "$work_dir/duplication.json"
+python3 "$book_repo/audit/audit_markdown_residue.py" "$delivery_dir" --json-report "$work_dir/residue.json"
 ```
 
-After validation passes, archive processed inputs with a dry run, then `--move` as needed.
+Source archiving belongs to the separate corpus workflow. For a generic preview only,
+the tool supports `--dry-run`; do not use `--move` unless that workflow explicitly
+assigns source archiving.
 
 ```bash
-python3 "$book_repo/tools/archive_processed_sources.py" /path/to/book-root
-python3 "$book_repo/tools/archive_processed_sources.py" /path/to/book-root --move --json-report /tmp/book.archive.json
+python3 "$book_repo/audit/archive_processed_sources.py" "$source_root" --dry-run --json-report "$work_dir/book.archive.json"
 ```
 
 ## Read the audit trail
@@ -252,7 +253,7 @@ tags, or raw non-ASCII bytes. These removal checks do not prove quality by thems
 the source-page checks must show that semantic content survived. Attribute material
 word-count changes to reportable passes rather than enforcing a guessed percentage.
 
-Run `validate_markdown_delivery.py` on the canonical file or flat delivery directory
+Run `validate_markdown_v2.py` on the canonical file or flat delivery directory
 before delivery. A failure blocks delivery until its filename, duplicate-title,
 single-H1, ASCII, page-debris, image, active-tag, fence, or pipe-block issue is
 resolved. The validator complements rather than replaces the source-page checks.
