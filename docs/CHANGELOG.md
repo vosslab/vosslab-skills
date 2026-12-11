@@ -14,6 +14,20 @@
 - Limit the book-to-Markdown skill to source inspection, conversion, repair,
   and validation commands with explicit file arguments. The separate corpus
   skill owns file naming, staging, publication, and source archiving.
+### Additions and New Features
+
+- Added three Bluesky CSS reading-list resources: Sam's concise CSS guide, Tudor's commented
+  3D carousel, and Haz's checkbox corner-cutout tip. Included exact-feature support checks,
+  static and ordinary-control fallbacks, and practical review steps; skill defaults stay unchanged.
+
+## 2026-12-08
+
+### Additions and New Features
+
+- Added three Bluesky CSS reading-list entries: Powell's CSS/JavaScript overview, Argyle's
+  attribute-authored anchor layouts, and Lacher's parody component sampler. Included practical
+  checks, fallback limits, and conflicting anchor-support documentation; skill defaults stay
+  unchanged.
 
 ## 2026-12-07
 

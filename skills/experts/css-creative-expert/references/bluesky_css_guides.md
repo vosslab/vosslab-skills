@@ -7,6 +7,13 @@ not a production default. The initial pass covered the public likes catalog as o
 
 ## Layout and design systems
 
+- **Concise CSS recipes.** [Preethi Sam's seven-feature guide](https://css-tricks.com/7-css-features-for-concise-code/)
+  includes edge placement with `offset`, block alignment, and attribute-named grid areas.
+  [Block `align-content`](https://web.dev/blog/align-content-block) does not require switching
+  the container to Flexbox or Grid. Treat [typed `attr()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/attr)
+  as a separate support check: gate the exact `grid-area` syntax and retain explicit placement
+  outside the enhancement. Test wrapped content, zoom, and narrow widths before shortening rules.
+  [Post](https://bsky.app/profile/did:plc:ffm3o4vz473f6q7idxz4pmz7/post/3n4ana5ea2i5a).
 - **Layout beyond 12 columns.** [Andy Clarke's guide](https://css-tricks.com/beyond-12-columns/)
   uses Grid for asymmetric compositions. Let content hierarchy choose the tracks; verify reading
   and tab order when the layout collapses. [Post](https://bsky.app/profile/did:plc:ffm3o4vz473f6q7idxz4pmz7/post/3n24u2egd2uug).
@@ -31,9 +38,27 @@ not a production default. The initial pass covered the public likes catalog as o
 - **CSS agent reference.** The [CSS Reasoning Engine](https://sensiblemnd.github.io/css-reasoning-engine/)
   is a secondary index for generation, review, and refactoring questions. Verify its rules
   rather than adopting or installing them wholesale. [Post](https://bsky.app/profile/did:plc:clzmfa7apjy5m6hhetfc2kfe/post/3n2u3lrkhys2w).
+- **CSS/JavaScript responsibilities.** [Kevin Powell's ZurichJS overview talk](https://youtu.be/2JztBKcTULU?si=wSoWo5Kc-RKUaIW8)
+  covers scroll-driven animation, typed `attr()`, style queries, and `if()`, according to the
+  publisher's description. Use it to identify a candidate for replacing placement or styling
+  code, not as a drop-in recipe. Check the exact feature in MDN; [`if()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/if)
+  has limited availability, so retain a working declaration outside the enhancement. [Post](https://bsky.app/profile/did:plc:xbj7qbl7qmoo7dpf5dheplex/post/3n3xlo2hzrc2z).
+- **Attribute-authored anchor layouts.** [Adam Argyle's Anchored Auto Layout guide](https://nerdy.dev/anchored-auto-layout)
+  explains naming, sizing, scoping, and transitioning anchored elements. Its
+  [support page](https://anchored-auto-layout.netlify.app/docs/browser-support/) documents an
+  experimental, feature-dependent approach: test typed `attr()` and anchoring separately;
+  anchor support alone is insufficient. Keep usable normal-flow and popover fallbacks.
+  Repeat a component to check anchor-name scoping, then test scrolling, edge flips, and reduced
+  motion. The article and support page differ on Firefox verification and scroll behavior;
+  verify the chosen recipe on target builds rather than assuming either claim. [Discovery post](https://bsky.app/profile/did:plc:jnj7wcwuvspxdsipmecmx7rs/post/3n42ftme34m2p).
 - **Avoid generic visual defaults.** [Shadeed's web personality essay](https://ishadeed.com/article/web-personality/)
   is design critique, not CSS compatibility evidence. Name a content or brand cue and implement
   it in the hierarchy or composition before adding decoration. [Post quoting it](https://bsky.app/profile/did:plc:wjzw74n44kuehrcwoqerbuvn/post/3n3bpbm4pj22w).
+- **Parody component sampler.** [Mike Lacher's Slopstrap examples](https://slopstrap.mikelacher.com/)
+  pair markup with gradient text, status dots, glowing cards, and a before/after treatment.
+  Treat these as demo-only studies in generic decoration, not a production framework or a test
+  of AI authorship. Compare the hierarchy with decoration removed; if borrowing an effect,
+  check text contrast, reduced motion, and a readable static fallback. [Post](https://bsky.app/profile/did:plc:xbj7qbl7qmoo7dpf5dheplex/post/3n3xalnqrhr2h).
 
 ## Typography and form states
 
@@ -82,6 +107,15 @@ not a production default. The initial pass covered the public likes catalog as o
 
 ## Motion and interaction demos
 
+- **Commented 3D carousel.** [Ana Tudor's pure-CSS demo](https://codepen.io/thebabydino/pen/dPXVyqN)
+  derives card angles and depth from item count, width, and `tan()`, with an ordered transform
+  chain. Study it as a decorative demo, not a complete carousel control. Check
+  [`tan()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/tan) and keep
+  `mask-image`, `clip-path`, and `overflow: hidden` off the inner
+  [`preserve-3d` container](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transform-style),
+  where those properties flatten its children. The demo slows rather than stops rotation
+  for reduced motion; provide a static readable layout and a pause control before real use.
+  [Post](https://bsky.app/profile/did:plc:4hm2yozxzsakerfalloor5s6/post/3n4dic4npik2q).
 - **Interruptible layout animation.** [Adam Argyle's PropFLIP](https://nerdy.dev/prop-flip)
   uses JavaScript to measure layout and transitions registered CSS values in a transform.
   Interrupt midflight and reverse; inspect radius distortion and text stretching, and make the
@@ -104,6 +138,14 @@ not a production default. The initial pass covered the public likes catalog as o
 
 ## Shapes and creative techniques
 
+- **Checkbox corner cutout.** [Haz's standalone tip](https://bsky.app/profile/did:plc:eaimln3uk5ntgmykcbxrmsyp/post/3n4bmjux6sk2s)
+  explains a card border derived from checkbox size and gap; the supplied video alt text walks
+  through the rounded polygon geometry. This is an experimental demo, not a full control recipe.
+  Check [`border-shape`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/border-shape)
+  and [`polygon(round ...)`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/basic-shape/polygon)
+  separately; ordinary polygon support does not establish rounding support. Keep a regular
+  bordered card and native checkbox usable without the enhancement. Resize and zoom, then test
+  label activation, keyboard focus, and clipped text: the shape does not change content flow.
 - **Corner geometry.** [Concentric-radius examples](https://bsky.app/profile/did:plc:eaimln3uk5ntgmykcbxrmsyp/post/3mzbqy6qj5s2w) show why nested corners deserve a visual
   check rather than one universal token. [Squircle shorthand tip](https://bsky.app/profile/did:plc:oglecjajotpmtevtstt5mihy/post/3mzphoevdsl2v) is a lead, not a shipping
   guarantee: the [Chromium status entry](https://chromestatus.com/feature/5152215540039680) differs
