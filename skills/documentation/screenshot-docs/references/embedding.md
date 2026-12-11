@@ -12,20 +12,17 @@ docs/
   screenshots/
     main_window.webp
     settings_dialog.webp
-    concept_map_demo.gif
+    concept_map_demo.webp
 ```
 
-Encode final named screenshots as WebP at quality 90 and inspect the encoded image.
-Name WebP and GIF files with lowercase ASCII letters, digits, and underscores.
-Examples: `main_window.webp`, `login_screen.webp`, `chart_view_dark.webp`, and
-`concept_map_demo.gif`.
+Encode final named stills and animations as WebP at quality 90 and inspect the encoded image.
+Name WebP files with lowercase ASCII letters, digits, and underscores. Use names such as
+`main_window.webp`, `login_screen.webp`, `chart_view_dark.webp`, and `concept_map_demo.webp`.
 
 ## Size ceiling and budget
 
-Cap the longer edge of a WebP at 1920 px and keep each WebP under about 1 MB. Keep an
-animated GIF at 5 seconds or less, 800 to 1200 px wide, 1 to 15 fps, and under about
-5 MB. Use 1 to 4 fps for deliberate terminal states and 8 to 15 fps for smooth GUI or
-web motion; see [capture_animation.md](capture_animation.md). GitHub
+Cap the longer edge of a WebP at 1920 px and aim for about 1 MB or less per asset.
+See [capture_animation.md](capture_animation.md) for animation pacing and frame rate. GitHub
 renders an inline README image downscaled to the text column and opens the
 native-resolution file on click, so a 1920 px landscape capture stays crisp in
 the column and reveals full detail when clicked. Use that same file for inline and
@@ -76,8 +73,8 @@ Refresh on every run:
 - Re-capture each managed view so the managed image matches the current UI.
 
 Prune stale images after embedding:
-- Build the set of `docs/screenshots/*.webp`, legacy `docs/screenshots/*.png`, and GIF paths still
-  referenced by a live embed in `README.md` or any `docs/` file. Count Markdown image destinations
+- Find WebP and legacy PNG or GIF assets under `docs/screenshots/` with a live embed in `README.md`
+  or any `docs/` file. Count Markdown image destinations
   (including linked previews) and HTML `<img src>` values. Resolve them relative to the document
   that contains the embed before comparing paths.
 - Remove every managed WebP, legacy PNG, or GIF outside that set as a filesystem change after
@@ -123,7 +120,7 @@ From `README.md` at the repo root, static and animated images use the same synta
 
 ```markdown
 ![Main window showing the toolbar and canvas](docs/screenshots/main_window.webp)
-![Dragging a node reconnects the concept map](docs/screenshots/concept_map_demo.gif)
+![Dragging a node reconnects the concept map](docs/screenshots/concept_map_demo.webp)
 ```
 
 From a file under `docs/` (for example `docs/USAGE.md`):

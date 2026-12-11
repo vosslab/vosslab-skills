@@ -1,12 +1,12 @@
 # Animated README demonstrations
 
 Use animation when a brief interaction communicates the project's value more clearly
-than a static state. The output is a small one-play GIF stored beside static screenshots
-under `docs/screenshots/`.
+than a static state. Store animated WebP beside static screenshots under `docs/screenshots/` for
+GitHub READMEs and docs. Reserve GIF for LibreOffice slide decks that require it.
 
 ## Choose animation deliberately
 
-Good GIF subjects:
+Consider animation for these workflows.
 
 - Dragging, drawing, sorting, or direct manipulation.
 - A short command whose changing output is the point.
@@ -15,8 +15,8 @@ Good GIF subjects:
 - A transition or response that a still image communicates poorly.
 
 Use a static WebP for stable layout, detailed text, charts, settings, or output readers
-need time to inspect. Use a video with playback controls for a tutorial longer than 5
-seconds. Prefer one strong GIF over several competing animations on the same page.
+need time to inspect. Use a video with playback controls when readers need to pause or seek
+through a tutorial. Prefer one focused animation per page.
 
 ## Plan the demonstration
 
@@ -28,15 +28,10 @@ Prepare deterministic sample data, hide secrets and personal information, dismis
 notifications, size the window near 16:10, and place the pointer at its starting
 position. Record only the app region needed to understand the action.
 
-Target:
-
-- Duration: 3 to 5 seconds, with 5 seconds as the autoplay ceiling and total playback
-  limit.
-- Width: 800 to 1200 px; default 960 px.
-- Frame rate: 1 to 15 fps. Use 8 to 15 fps for smooth GUI or web motion, with
-  12 fps as the default. Use 1 to 4 fps for deliberate terminal state changes.
-- File size: about 5 MB or less.
-- Content: one task with a clear initial state and final result.
+Start with about five seconds of motion. Adjust the duration to the task and the repo's needs.
+For a repeating demo, use about 30 seconds on the finished frame between plays so readers can
+inspect the result. Choose a readable size, usually 800 to 1200 px wide, and aim for about 1 MB
+or less. Start at 12 fps for app motion or 1 to 4 fps for deliberate terminal state changes.
 
 ## Record a local app
 
@@ -103,53 +98,43 @@ reader outcome that motion alone communicates.
 
 ## Convert and optimize
 
-Use [../scripts/make_gif.sh](../scripts/make_gif.sh). It uses FFmpeg's palette pipeline,
-removes audio, limits the animation to 5 seconds, and plays it once:
+Encode the captured video with FFmpeg's `libwebp_anim` encoder. This example adds a 30-second hold
+on the last frame and uses infinite replay with `-loop 0`.
 
 ```bash
-scripts/make_gif.sh \
-  /tmp/project_demo.mov \
-  /tmp/project_demo.gif
+ffmpeg -i /tmp/project_demo.webm \
+  -vf 'fps=12,scale=1100:-1:flags=lanczos,tpad=stop_mode=clone:stop_duration=30' \
+  -c:v libwebp_anim -quality 90 -loop 0 -an /tmp/project_demo.webp
 ```
 
-Optional positional arguments set width, frame rate, and duration:
+Check the frame durations and loop count with `webpmux`. Preview the animation in a browser
+before copying it into the repository.
 
 ```bash
-scripts/make_gif.sh \
-  /tmp/project_demo.mov \
-  /tmp/project_demo.gif \
-  960 12 4
+webpmux -info /tmp/project_demo.webp
+ls -lh /tmp/project_demo.webp
+cp /tmp/project_demo.webp docs/screenshots/project_demo.webp
 ```
 
-Inspect the result before copying it:
-
-```bash
-open /tmp/project_demo.gif
-ls -lh /tmp/project_demo.gif
-cp /tmp/project_demo.gif docs/screenshots/project_demo.gif
-```
-
-When the size gate reports a result above 5 MB, reduce duration first, then frame rate,
-then width while preserving legible text and pointer movement.
+If the file is large, trim nonessential motion or reduce frame rate or width while preserving
+legible text and pointer movement.
 
 ## Embed accessibly
 
 Use descriptive alt text that states the demonstrated action and result:
 
 ```markdown
-![Dragging a node reconnects the concept map in real time](docs/screenshots/concept_map_demo.gif)
+![Dragging a node reconnects the concept map in real time](docs/screenshots/concept_map_demo.webp)
 ```
 
-Add nearby prose explaining the same action and result. Use one-play behavior and the
-5-second ceiling because GitHub provides no native pause control for animated images.
-Use calm transitions and task-relevant motion. Verify reduced-motion behavior in a
-separate context and provide equivalent prose or a static state that communicates the
-same result.
+Add nearby prose explaining the same action and result. Use calm transitions and task-relevant
+motion. Check that readers with reduced-motion preferences can understand the result from the
+prose or a static view.
 
 ## Verify freshness
 
-- Play the GIF from its first frame and confirm it stops on an understandable final
-  frame within 5 seconds.
+- Watch the rendered WebP from its first frame through the result and the next replay.
+- Confirm the final frame holds for the intended interval before replay.
 - Confirm the start and final states are both visible long enough to recognize.
 - Confirm the frame contains only the intended app, public sample data, and relevant UI.
 - Confirm alt text and adjacent prose explain the result on their own.

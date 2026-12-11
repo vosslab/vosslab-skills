@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# Convert a short source video into a palette-optimized animated GIF for README use.
+# Convert a short source video into a palette-optimized animated GIF for LibreOffice slide decks.
 
 set -euo pipefail
 
@@ -45,8 +45,8 @@ if (( fps < 1 || fps > 15 )); then
 	exit 2
 fi
 
-if ! [[ "$duration" =~ ^[1-5]$ ]]; then
-	printf 'DURATION_SECONDS must be an integer from 1 through 5.\n' >&2
+if ! [[ "$duration" =~ ^[1-9][0-9]*$ ]]; then
+	printf 'DURATION_SECONDS must be a positive integer.\n' >&2
 	exit 2
 fi
 

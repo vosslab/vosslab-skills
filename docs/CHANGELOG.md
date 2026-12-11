@@ -1,3 +1,12 @@
+## 2026-12-11
+
+### Behavior or Interface Changes
+
+- Use animated WebP in Screenshot Docs and README Docs for GitHub demos. Recommend about five
+  seconds of motion, adjusted to the repository and task, and a 30-second pause before replay.
+  Reserve GIF for LibreOffice slide decks that require it. Allow the slide converter to accept
+  longer durations.
+
 ## 2026-12-10
 
 ### Fixes and Maintenance

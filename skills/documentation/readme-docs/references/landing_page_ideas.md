@@ -29,7 +29,7 @@ Translate implementation details into a reader-facing promise:
 
 Match the promise with the strongest artifact already present or practical to create:
 
-- Interactive product: verified live link plus one focused workflow GIF.
+- For an interactive product, pair a verified live link with an animated WebP of one workflow.
 - Visual app: compact gallery of views that show what using the app feels like.
 - CLI: command, representative input, and readable output together.
 - Generator or converter: before-and-after artifacts or a compact transformation table.
@@ -97,9 +97,10 @@ Strong example:
 ```text
 Outcome: Show the editor's drag-to-adjust workflow near the README opening.
 Owner: screenshot-docs
-Target files: README.md, docs/screenshots/concept_map_demo.gif
+Target files: README.md, docs/screenshots/concept_map_demo.webp
 Evidence: the running editor and its existing Honeybees example
-Work: record one node drag and the live edge reroute in a 3-5 second GIF
-Success criteria: the start state, action, and final layout are readable under 5 MB
-Verification: replay the loop, check alt text and prose, run the Markdown link test
+Work: record one node drag and the live edge reroute as an animated WebP
+Success criteria: the start state, action, and final layout are readable, and the final frame holds
+Verification: check the first, final, and replayed states, alt text and prose, then run the
+Markdown link test
 ```

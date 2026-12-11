@@ -1,7 +1,7 @@
 # Post-processing screenshots before committing
 
 Apply these steps after capturing a screenshot and before copying it into
-`docs/screenshots/`.
+`docs/screenshots/`. For animated WebP, follow [capture_animation.md](capture_animation.md).
 
 ## Hook constraint: process under /tmp
 

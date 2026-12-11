@@ -70,7 +70,7 @@ Documentation creation, conversion, release notes, and visual capture.
 - [documentation/news-release-docs/SKILL.md](../skills/documentation/news-release-docs/SKILL.md): Create or refresh `docs/RELEASE_HISTORY.md` and `docs/NEWS.md` from the changelog, plus release-note input for `devel/make_release.py`.
 - [documentation/pdf-guide/SKILL.md](../skills/documentation/pdf-guide/SKILL.md): Use when PDF rendering, pagination, or visual page layout is part of correctness while reading, creating, or reviewing a PDF.
 - [documentation/readme-docs/SKILL.md](../skills/documentation/readme-docs/SKILL.md): Create or refresh a distinctive, evidence-backed `README.md` landing page for newcomers.
-- [documentation/screenshot-docs/SKILL.md](../skills/documentation/screenshot-docs/SKILL.md): Capture static screenshots or short GIF demonstrations of a GUI, CLI, or web app and embed them in README or docs.
+- [documentation/screenshot-docs/SKILL.md](../skills/documentation/screenshot-docs/SKILL.md): Capture static screenshots and animated WebP demonstrations of a GUI, CLI, or web app for README and docs.
 - [documentation/see-also-docs/SKILL.md](../skills/documentation/see-also-docs/SKILL.md): Create or refresh `docs/RELATED_PROJECTS.md` as a visitor guide to comparable projects and resources, alternatives, prior art, lineage, and closely related companion work.
 - [documentation/setup-install-usage-docs/SKILL.md](../skills/documentation/setup-install-usage-docs/SKILL.md): Create or refresh `docs/INSTALL.md` and `docs/USAGE.md` from repository evidence.
 

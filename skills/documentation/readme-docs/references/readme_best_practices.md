@@ -108,11 +108,12 @@ results. Pair visuals with text so the page remains accessible and understandabl
 prose alone. Keep screenshots current through the `screenshot-docs` managed
 block.
 
-Use a short animated GIF when motion is the evidence: a drag-and-drop interaction, a
-state transition, a compact command workflow, or a before-and-after transformation.
+Use an animated WebP to show a drag-and-drop interaction, a state transition, a compact command
+workflow, or a before-and-after transformation.
 Prefer a static image for layout, fine detail, text-heavy output, or any state a reader
 benefits from studying. Keep animation focused on one task and accompany it with a
-written explanation of the same action and result.
+written explanation of the same action and result. Follow Screenshot Docs for duration,
+final-frame hold, and replay behavior.
 
 ## Distinctive project identity
 
@@ -179,7 +180,7 @@ without reopening the web on every run:
   work.
 - [Readme Best Practices](https://github.com/jehna/readme-best-practices) demonstrates
   a reusable scaffold with installation, development, features, configuration, links,
-  and licensing, led by a short animated walkthrough that shows the promised workflow.
+  licensing, and a short animated walkthrough that shows the promised workflow.
 - [freeCodeCamp: How to Write a Good README File](https://www.freecodecamp.org/news/how-to-write-a-good-readme-file/)
   frames the page around what, why, and how; it adds motivation, the problem solved,
   differentiators, installation, usage examples, and visual aids.
@@ -187,11 +188,11 @@ without reopening the web on every run:
   reinforces a clear overview, demo, installation, usage, features, license, consistent
   headings, visual rhythm, and removal of stale instructions.
 - [DEV Community: How to Write a Great README](https://dev.to/eva_clari_289d85ecc68da48/how-to-write-a-great-readme-for-your-github-project-555p)
-  highlights screenshots for interface states, short GIFs for workflows, help and
+  highlights screenshots for interface states, animated workflow proof, help and
   troubleshooting routes, beginner-friendly language, and continuous maintenance.
 - [Sidra Gillani: Best Practices for Writing README Files](https://medium.com/@sidragillani/best-practices-for-writing-readme-files-for-github-projects-fe89f76d0e02)
   treats the README as a project homepage and reinforces features, installation, usage,
-  technologies, contribution routes, licensing, screenshots, GIFs, and current content.
+  technologies, contribution routes, licensing, screenshots, motion, and current content.
 - [Markdown Visualizer: How to Write a Perfect GitHub README](https://markdownvisualizer.com/blog/write-github-readme)
   provides a broad section checklist and emphasizes descriptive alt text, key workflow
   screenshots, API examples when applicable, license links, and acknowledgments.

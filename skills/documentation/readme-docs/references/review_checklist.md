@@ -25,7 +25,7 @@ multi-package repositories.
   to see what each view shows?
 - Does an output-producing tool explain or show what it creates?
 - Are capabilities framed as user outcomes rather than internal modules?
-- Would a short GIF explain a key interaction better than multiple static images?
+- Would an animated WebP explain a key interaction better than multiple static images?
 - Does the page contain a signature promise and proof that feel specific to this
   project?
 
@@ -80,7 +80,7 @@ multi-package repositories.
 | Quick start only installs dependencies | Add the smallest real run and expected result |
 | Long ungrouped docs list | Curate and group by newcomer tasks, then internals and process |
 | Feature list names modules | Rewrite as capabilities, use cases, or outcomes |
-| Visual app has no visual | Add a live link, current WebP screenshot at quality 90, or one focused GIF |
+| Visual app has no visual | Add a live link, current WebP screenshot at quality 90, or one focused animated WebP |
 | Complex tool reads like a reference manual | Keep one representative workflow and route advanced material to docs |
 | Status or limitation appears late | Move adoption-blocking information near the opening |
 | `See LICENSE` without a link or name | Name the evidenced license and link its file |
