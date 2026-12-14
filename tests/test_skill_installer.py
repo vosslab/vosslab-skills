@@ -3,9 +3,13 @@
 from __future__ import annotations
 
 import pathlib
+import zipfile
+
+import file_utils
 
 import install_lib.installer
 import install_lib.install_target_data
+import index_lib.skill_discovery
 
 
 #============================================
@@ -97,3 +101,24 @@ def test_apply_prunes_stale_repo_links_only(tmp_path: pathlib.Path) -> None:
 	assert foreign.is_symlink()
 	assert local_dir.is_dir()
 	assert {"action": "unlink", "path": ".alpha/skills/old_name"} in result["changes"]
+
+
+#============================================
+def test_openwebui_bundle_contains_published_skills_and_supporting_files(tmp_path: pathlib.Path) -> None:
+	"""Export the published skills and update the bundle only when content changes."""
+	repo = pathlib.Path(file_utils.get_repo_root())
+	discovery = index_lib.skill_discovery.collect_skill_files(repo, repo / "skills")
+	expected = {f"{path.parent.name}/SKILL.md" for path in discovery.skill_files}
+
+	plan = install_lib.installer.build_plan(repo, tmp_path, ["openwebui"])
+	install_lib.installer.apply_plan(plan)
+	archive_path = tmp_path / ".local/share/vosslab-skills/open-webui/vosslab-skills.zip"
+	with zipfile.ZipFile(archive_path) as archive:
+		entries = {name for name in archive.namelist() if name.count("/") == 1 and name.endswith("/SKILL.md")}
+		assert entries == expected
+		assert archive.read("humanizer/references/writing-patterns.md") == (
+			repo / "skills/documentation/humanizer/references/writing-patterns.md"
+		).read_bytes()
+
+	repeated_plan = install_lib.installer.build_plan(repo, tmp_path, ["openwebui"])
+	assert install_lib.installer.apply_plan(repeated_plan)["changes"] == []

@@ -1,8 +1,8 @@
 # Install
 
 This repository links skill trees and installs generated agent projections through a guided local
-interview. Claude and Codex are primary targets. Cursor, OpenCode, Grok, and Hermes are maintained
-compatibility targets with structural validation.
+interview. Claude and Codex are primary targets. Cursor, OpenCode, Grok, Hermes, and Open WebUI
+are maintained compatibility targets.
 
 ## Requirements
 
@@ -20,8 +20,9 @@ compatibility targets with structural validation.
 | OpenCode | compatibility | `.config/opencode/skills` | `.config/opencode/agents` | [OpenCode skills](https://opencode.ai/docs/skills) |
 | Grok | compatibility | `.grok/skills` | `.grok/agents` | [Grok CLI](https://github.com/xai-org/grok-cli) |
 | Hermes | compatibility | `.hermes/skills` | none | [Hermes skills](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills/) |
+| Open WebUI | compatibility | `.local/share/vosslab-skills/open-webui/vosslab-skills.zip` | none | [Open WebUI skills](https://docs.openwebui.com/features/skills/) |
 
-Each `TARGET.md` declares a `skill_layout`. Codex and Hermes use `category` and receive one live
+Each link target declares a `skill_layout`. Codex and Hermes use `category` and receive one live
 link per category at `<skills root>/<category>`. Claude, Cursor, OpenCode, and Grok use `flat` and
 receive one link per skill at `<skills root>/<skill>`. Claude and Grok agents are linked (Grok reads
 Claude-format agents natively), while Codex, Cursor, and OpenCode agents are generated in their
@@ -64,6 +65,19 @@ need different native agent schemas, so those small projections are generated as
 Moving or deleting the clone breaks the source links; run the installer from the clone that should
 remain authoritative.
 
+### Open WebUI skills
+
+Select `openwebui` in the installer interview. The installer writes a ZIP of the published skills
+and their tracked supporting files. Open **Workspace > Skills > Import** and upload that ZIP.
+Type `$` in a chat to select an imported skill.
+
+For direct import, set `OPEN_WEBUI_URL` to the Open WebUI base URL and supply your Open WebUI
+account API key in `OPEN_WEBUI_API_KEY` before running the interview. Open WebUI must allow API
+key authentication and skill imports for your account. The installer shows the destination
+before asking for approval. Direct import creates private skills and skips existing names and
+IDs. To update a previously imported skill, use the browser's import preview to review and
+replace it. [Open WebUI API keys](https://docs.openwebui.com/features/authentication-access/api-keys/)
+
 ## Update an installation
 
 Source edits appear through the links immediately. New Codex skills inside an already linked
@@ -72,8 +86,8 @@ after adding a flat-platform skill, changing target declarations, authored agent
 `agents/CATALOG.yaml`. The Git repository is authoritative: matching entries remain untouched and
 mismatched entries are replaced.
 
-The installer writes no receipt, manifest, cache, dotfile, or hidden configuration. Its persistent
-writes stay inside the selected platforms' declared `skills/` and `agents/` destinations.
+The installer saves links, agent files, and import archives at their declared destinations.
+Open WebUI account imports create workspace skills on the configured server.
 
 ### Stale links
 

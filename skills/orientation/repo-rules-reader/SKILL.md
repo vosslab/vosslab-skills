@@ -16,7 +16,11 @@ Establish one authoritative rules receipt for the current repository work sessio
    - `docs/*_STYLE.md`
    - the latest dated entry in `docs/CHANGELOG.md`
 2. Retain and apply the rules throughout subsequent work. Treat the receipt as valid for the same
-   session while the task scope and relevant guidance remain unchanged.
+   session while the task scope and relevant guidance remain unchanged. Before choosing repository
+   root resolution in a new script, read the local Python policy and inspect neighboring helpers.
+   Do not default to `__file__` parent traversal: the script's location is not necessarily the
+   repository's canonical identity, especially in isolated verification copies. Use the prescribed
+   root helper or discovery command and verify that a disposable run resolves the disposable root.
 3. Give a concise read receipt:
    - Name the files read.
    - From `AGENTS.md`, include `source source_me.sh && python3` when specified.

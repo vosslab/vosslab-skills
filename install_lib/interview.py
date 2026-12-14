@@ -8,6 +8,7 @@ import pathlib
 # local repo modules
 import install_lib.install_target_data
 import install_lib.installer
+import install_lib.openwebui
 
 
 #============================================
@@ -59,6 +60,10 @@ def interview_platforms(
 	for target_id, target in targets.items():
 		skills_path = target.destinations["skills"]
 		agents_path = target.destinations.get("agents", "none")
+		if target.adapter == install_lib.install_target_data.OPEN_WEBUI_ADAPTER:
+			print(f"  {target_id}: {target.support_tier}")
+			print(f"    skill import archive -> {skills_path / install_lib.openwebui.BUNDLE_NAME}")
+			continue
 		# ASVS 5.3.2: detect directories only at validated destinations beneath the home root.
 		try:
 			skills_root = install_lib.install_target_data.resolve_target_destination(
@@ -92,6 +97,10 @@ def print_plan_summary(plan: dict) -> None:
 	print(f"  Installation root: {plan['home_root']}")
 	for target_plan in plan["plans"]:
 		target = target_plan["target"]
+		if target.adapter == install_lib.install_target_data.OPEN_WEBUI_ADAPTER:
+			print(f"  {target.target_id} ({target.support_tier})")
+			print(f"    Skill import archive: {target_plan['items'][0].destination}")
+			continue
 		skill_count = sum(item.kind == "skills" for item in target_plan["items"])
 		agent_link_count = sum(
 			item.kind == "agents" and item.source is not None for item in target_plan["items"]
@@ -130,10 +139,27 @@ def run(repo_root: pathlib.Path) -> int:
 	targets = install_lib.install_target_data.load_targets(repo_root / "install_targets")
 	platforms = interview_platforms(targets, home_root)
 	plan = install_lib.installer.build_plan(repo_root, home_root, platforms)
+	archive = next((
+		target_plan["items"][0].destination for target_plan in plan["plans"]
+		if target_plan["target"].adapter == install_lib.install_target_data.OPEN_WEBUI_ADAPTER
+	), None)
+	webui = install_lib.openwebui.configured_destination() if archive is not None else None
 	print_plan_summary(plan)
+	if webui is not None:
+		print(f"    Open WebUI account import: {webui[0].geturl()}")
 	if not prompt_yes_no("Apply this installation"):
 		print("No changes made.")
 		return 0
 	result = install_lib.installer.apply_plan(plan)
 	print_completion(plan, result)
+	if archive is not None:
+		print(f"\nOpen WebUI import archive: {archive}")
+		if webui is None:
+			print("In Open WebUI, open Workspace > Skills and import this ZIP.")
+		else:
+			saved, skipped, errors = install_lib.openwebui.import_bundle(*webui, archive.read_bytes())
+			print(f"Open WebUI: {saved} imported, {skipped} existing, {len(errors)} failed.")
+			for error in errors:
+				print(f"  {error}")
+			return 2 if errors else 0
 	return 0

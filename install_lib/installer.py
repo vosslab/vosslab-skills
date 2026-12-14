@@ -6,10 +6,12 @@ from __future__ import annotations
 import os
 import pathlib
 import shutil
+import tempfile
 from dataclasses import dataclass
 
 # local repo modules
 import install_lib.install_target_data
+import install_lib.openwebui
 import index_lib.agent_catalog
 import index_lib.skill_discovery
 
@@ -64,6 +66,9 @@ def _item_sources(
 ) -> list[tuple[str, str, pathlib.Path | None, bytes | None]]:
 	"""Return linked skills and authored or rendered platform agents."""
 	discovery = index_lib.skill_discovery.collect_skill_files(repo_root, repo_root / "skills")
+	if target.adapter == install_lib.install_target_data.OPEN_WEBUI_ADAPTER:
+		bundle = install_lib.openwebui.build_bundle(repo_root, discovery.skill_files)
+		return [("skills", install_lib.openwebui.BUNDLE_NAME, None, bundle)]
 	if target.skill_layout == "category":
 		categories = sorted({path.parent.parent for path in discovery.skill_files})
 		items = [("skills", path.name, path, None) for path in categories]
@@ -106,12 +111,13 @@ def build_plan(
 	plans = []
 	for target in targets.values():
 		items = []
+		is_openwebui = target.adapter == install_lib.install_target_data.OPEN_WEBUI_ADAPTER
 		for kind, name, source, contents in _item_sources(repo_root, target):
 			destination_root = install_lib.install_target_data.resolve_target_destination(
 				home, target, kind
 			)
 			destination = destination_root / name
-			_require_safe_path(home, destination, allow_leaf_symlink=True)
+			_require_safe_path(home, destination, allow_leaf_symlink=not is_openwebui)
 			if source is None and contents is None:
 				raise ValueError(f"missing generated agent content: {name}")
 			items.append(InstallItem(kind, name, source, destination, contents))
@@ -173,6 +179,19 @@ def _install_item(home_root: pathlib.Path, item: InstallItem) -> None:
 
 
 #============================================
+def _install_archive(home: pathlib.Path, item: InstallItem) -> None:
+	"""Publish the complete import archive in one filesystem operation."""
+	if item.contents is None:
+		raise ValueError(f"missing Open WebUI bundle: {item.name}")
+	_require_safe_path(home, item.destination)
+	_safe_mkdir(home, item.destination.parent)
+	with tempfile.TemporaryDirectory(dir=item.destination.parent) as staging:
+		archive = pathlib.Path(staging) / item.name
+		archive.write_bytes(item.contents)
+		os.replace(archive, item.destination)
+
+
+#============================================
 def _prune_stale_links(
 	repo_root: pathlib.Path,
 	home: pathlib.Path,
@@ -209,15 +228,21 @@ def apply_plan(plan: dict) -> dict:
 	home = pathlib.Path(plan["home_root"])
 	changes: list[dict] = []
 	for target_plan in plan["plans"]:
+		target = target_plan["target"]
+		is_openwebui = target.adapter == install_lib.install_target_data.OPEN_WEBUI_ADAPTER
 		for item in target_plan["items"]:
 			if _install_item_matches(item):
 				continue
-			if item.destination.exists() or item.destination.is_symlink():
-				_remove_destination(item.destination)
-			_install_item(home, item)
+			if is_openwebui:
+				_install_archive(home, item)
+			else:
+				if item.destination.exists() or item.destination.is_symlink():
+					_remove_destination(item.destination)
+				_install_item(home, item)
 			action = "link" if item.source is not None else "generate"
 			relative = item.destination.relative_to(home).as_posix()
 			changes.append({"action": action, "path": relative})
-		planned = {item.destination for item in target_plan["items"]}
-		changes.extend(_prune_stale_links(repo_root, home, target_plan["target"], planned))
+		if not is_openwebui:
+			planned = {item.destination for item in target_plan["items"]}
+			changes.extend(_prune_stale_links(repo_root, home, target, planned))
 	return {"changes": changes}

@@ -25,6 +25,9 @@ Codex and Hermes link repository categories at `~/.codex/skills/<category>` and
 (`~/.config/opencode/skills`), and Grok (`~/.grok/skills`); `.agents/skills` remains an unused
 shared compatibility location. Hermes installs skills only; it has no agent files.
 
+Select `openwebui` to package the published skills for Open WebUI's own skill picker. See
+[INSTALL.md](INSTALL.md#open-webui-skills) for browser import and direct API import.
+
 ## Platform outputs
 
 | Source | Generated projection | Installation adapters |
@@ -35,7 +38,8 @@ shared compatibility location. Hermes installs skills only; it has no agent file
 
 Claude and Codex are primary outputs. Cursor, OpenCode, Grok, and Hermes are compatibility outputs
 with linked skills, linked or generated agent files where the platform has them, and focused
-adapter checks. This compatibility tier supplies
+adapter checks. Open WebUI receives a skill import archive and can import it into an account.
+This compatibility tier supplies
 structural evidence while the primary tier supplies the release-gated integration evidence.
 
 ## Regenerate outputs
@@ -65,10 +69,10 @@ prompt containing the skill's `$name`, and category-specific required paths from
 [install_lib/installer.py](../install_lib/installer.py) owns side-effect-free planning, links, and
 generated native agent files.
 
-The installer creates no state directory or hidden configuration. It writes only the selected
-platforms' installed skills and agents. The Git repository is authoritative: existing matching
-entries are left alone and mismatches are replaced after final confirmation. There are no plan,
-apply, update, or status modes, and no command-line flags for alternate installation roots.
+The installer writes the selected platforms' skills, agents, or import archive at their declared
+destinations. Matching local entries are left alone and mismatches are replaced after final
+confirmation. Open WebUI API imports skip existing IDs and names. The interview uses the operating
+system home as its installation root.
 
 ## Verification
 

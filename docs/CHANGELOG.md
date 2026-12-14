@@ -2,6 +2,8 @@
 
 ### Additions and New Features
 
+- Added an `openwebui` installer target that packages published skills with their supporting
+  files and can import them through an Open WebUI account API key.
 - Added five Bluesky CSS reading-list resources: Zavecz's table/Grid comparison, Haz's rolling
   numbers, Smith's tethered notes, Capeletto's Solitaire state-machine study, and CSS Golf.
   Included source links, exact-feature checks, fallback limits, and practical verification steps;

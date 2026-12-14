@@ -14,10 +14,11 @@ SUPPORTED_ADAPTERS = frozenset({
 	"codex_toml",
 	"cursor_markdown",
 	"opencode_markdown",
+	"openwebui_import",
 	"skills_only",
 })
-# skills_only platforms have no agent projection and declare no agents destination.
-SKILLS_ONLY_ADAPTER = "skills_only"
+OPEN_WEBUI_ADAPTER = "openwebui_import"
+SKILLS_ONLY_ADAPTERS = frozenset({"skills_only", OPEN_WEBUI_ADAPTER})
 SUPPORTED_TIERS = frozenset({"primary", "compatibility"})
 # flat links every skill directly beneath the skills root; category links each
 # skills/<category> directory so the platform sees nested category folders.
@@ -79,9 +80,9 @@ def validate_destinations(
 		raise ValueError(f"destinations in {source} must name skills and optionally agents")
 	# The agents destination exists exactly when the adapter projects agents.
 	has_agents = OPTIONAL_DESTINATION in value
-	if adapter == SKILLS_ONLY_ADAPTER and has_agents:
-		raise ValueError(f"destinations in {source} must omit agents for {SKILLS_ONLY_ADAPTER}")
-	if adapter != SKILLS_ONLY_ADAPTER and not has_agents:
+	if adapter in SKILLS_ONLY_ADAPTERS and has_agents:
+		raise ValueError(f"destinations in {source} must omit agents for {adapter}")
+	if adapter not in SKILLS_ONLY_ADAPTERS and not has_agents:
 		raise ValueError(f"destinations in {source} must name agents for adapter {adapter!r}")
 	destinations: dict[str, pathlib.PurePosixPath] = {}
 	for name in sorted(value):
