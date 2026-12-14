@@ -12,7 +12,7 @@
 - Refined humanizer C04/C11/C19 for meaningful coverage facts, useful recaps, and bidirectional
   claim/quantity binding. Added pinned-source limits and constructed keep-as-is cases; newer
   advisory unit checks do not establish semantic fidelity. No new pattern IDs or detector targets.
-
+- Synchronized shared style guides, tests, and repository support files from the starter template.
 ## 2026-12-11
 
 ### Behavior or Interface Changes
