@@ -129,6 +129,23 @@ they are. Neither counts as human testing of this checklist.
   the same job` when the mechanism supports it. Keep address line breaks, but leave soft-wrapped
   Markdown alone when its renderer already joins the lines. Removing a participle or a newline is
   not itself an improvement; preserve the supported claim and intended presentation.
+- **Bronsdon's [numeric-parser revision](https://github.com/conorbronsdon/avoid-ai-writing/tree/91e3d58c00f2703cd53103421909658ad5e0c1b7)
+  and [claim-role/repetition revision](https://github.com/conorbronsdon/avoid-ai-writing/tree/4c6a9b40216e6e1f39748a70e884bc2d2a9a9b44)**
+  (maintainer editorial guidance, documented tool limits, and inert source-authored controls):
+  C04 keeps meaningful coverage and measured online activity while removing unsupported promotion.
+  C11 asks what a repeated closing adds, preserving standalone sections and useful teaching recaps.
+  C19 checks number-unit-scale-referent binding and both omitted and newly asserted claims. The newer
+  advisory checks cover selected roles, units, bounds, conditions, attribution, and endorsements, but
+  require matching wording and limited forms; they cannot verify conversions or general fidelity.
+  The earlier unit-only blind spot is historical, not a claim that the newer tool checks no units.
+  A bound edit receipt does not verify editor-supplied reasons. The repetition pilot mixes sources,
+  registers, and eras with thin source-wise cells; all seven machine hits are older GPT-2/MPT output.
+  These are proposed editing decisions, not independent execution, modern-model detection, reader
+  testing, or validated preservation of Neil's voice. Constructed keep-as-is cases: `Three local
+  papers covered the recall before the warning` retains meaningful coverage even without outlet
+  names; a teaching recap may repeat the definition readers need. `If cooling fails, pump A stops`
+  may become `Pump A stops if cooling fails`: the same actor, action, and condition remain. Keep
+  equivalent `50 ms` and `50 milliseconds`; matching the digits alone cannot validate the quantity.
 - **Simon Willison, [LLM cliche highlighter](https://tools.simonwillison.net/llm-cliche-highlighter)**
   (pattern matcher): inspect repeated openers and sentence frames, staged reveals, stacked
   questions, and negation chains. Matches can also reflect intentional teaching, technical lists,

@@ -1,3 +1,18 @@
+## 2026-12-14
+
+### Additions and New Features
+
+- Added five Bluesky CSS reading-list resources: Zavecz's table/Grid comparison, Haz's rolling
+  numbers, Smith's tethered notes, Capeletto's Solitaire state-machine study, and CSS Golf.
+  Included source links, exact-feature checks, fallback limits, and practical verification steps;
+  consolidated duplicate CSS Golf leads. Skill defaults stay unchanged.
+
+### Fixes and Maintenance
+
+- Refined humanizer C04/C11/C19 for meaningful coverage facts, useful recaps, and bidirectional
+  claim/quantity binding. Added pinned-source limits and constructed keep-as-is cases; newer
+  advisory unit checks do not establish semantic fidelity. No new pattern IDs or detector targets.
+
 ## 2026-12-11
 
 ### Behavior or Interface Changes

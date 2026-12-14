@@ -30,6 +30,9 @@ edit that fixes it. Keep passages that already work.
   and parallel methods if they help readers navigate. Don't invent a gap to fill a research
   introduction template, or a causal explanation to connect two findings. Check missing prerequisites
   and promised progressions; independent examples may legitimately swap without weakening an argument.
+  For C04, remove unsupported online-presence or media-coverage praise, not a supplied activity,
+  measured presence, or meaningful coverage fact. Keep purposeful press inventories and useful unnamed
+  coverage; flag missing attribution without inventing an outlet, result, or audience response.
   Basis: [Zonder Labs](checklist-sources.md#clarity-and-structure) and
   [McDonald on peer review](checklist-sources.md#voice-and-human-judgment). The wiki's
   revision-practices guide has the research-introduction studies.
@@ -69,6 +72,9 @@ edit that fixes it. Keep passages that already work.
   a likely biography, cause, or mechanism. For C14, check how the destination renders single newlines
   before removing hard wraps. Keep intentional verse or address lines, explicit hard breaks, code,
   tables, and ordinary Markdown source wrapping that already displays correctly.
+  For C11, compare the opening and conclusion and repeated claim-example-closing paragraphs for what
+  each adds. Condense only redundant material within the requested scope. Keep standalone abstracts,
+  teaching recaps, parallel comparisons, and deliberate refrains; repeated wording alone is not waste.
   Basis: [Willison and Bronsdon](checklist-sources.md#pattern-tools),
   [Powell and Pew](checklist-sources.md#punctuation-and-prevalence), and the
   [Vinitsky discussion](checklist-sources.md#clarity-and-structure).
@@ -84,6 +90,11 @@ edit that fixes it. Keep passages that already work.
   newly added plans or examples; get approval for substantive changes outside the request. Check
   omitted claims, numeric approximation, and which predicate a modal qualifies even after a tool
   reports no warning. An equivalent bound or authorized correction need not restore the old tokens.
+  For C19, check number, unit, scale, and referent together, including which actor or object owns a
+  value. Verify conversions independently. Read in both directions for omitted claims and newly added
+  assertions, including recipient, conditions, attribution, and endorsement. Keep equivalent unit
+  spelling, reordered conditions, faithful active/passive recasts, and approved factual corrections.
+  Neither a clean mechanical pass nor a diff-bound receipt verifies meaning or the editor's reasons.
   Basis: [Abdulhai et al. and Baradziej](checklist-sources.md#meaning-and-certainty).
 - [ ] **C23-C24, E24, E28: Separate a match, an editing finding, and a decision.** A
   highlighter match is a place to read. A classifier score does not establish writing quality,

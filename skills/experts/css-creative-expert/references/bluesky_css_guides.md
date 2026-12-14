@@ -7,6 +7,12 @@ not a production default. The initial pass covered the public likes catalog as o
 
 ## Layout and design systems
 
+- **Structured data is not just a grid.** [Krisztina Zavecz's table/Grid comparison](https://www.htmhell.dev/adventcalendar/2026/12/)
+  tests native tables, role-based grids, and table/Grid hybrids with screen readers. Treat the
+  results as worked cases, not a universal browser matrix. Preserve a semantic table and usable
+  horizontal scrolling when needed; test header associations and cell navigation, especially
+  with spanning cells, before changing `display`. Use [WAI's table guidance](https://www.w3.org/WAI/tutorials/tables/)
+  for structural markup. [Post](https://bsky.app/profile/did:plc:3ydf7lz34ta65ndyojijynuj/post/3n4mjgsddil2c).
 - **Concise CSS recipes.** [Preethi Sam's seven-feature guide](https://css-tricks.com/7-css-features-for-concise-code/)
   includes edge placement with `offset`, block alignment, and attribute-named grid areas.
   [Block `align-content`](https://web.dev/blog/align-content-block) does not require switching
@@ -107,6 +113,23 @@ not a production default. The initial pass covered the public likes catalog as o
 
 ## Motion and interaction demos
 
+- **Rolling number columns.** [Haz's commented odometer demo](https://codepen.io/diegohaz/pen/ogWOQWw)
+  combines registered `--value`, digit columns, carry math, and hidden leading places. Check
+  [`round()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/round),
+  [`mod()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/mod), and
+  [`@property`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@property)
+  separately; keep the complete value as real text outside the decorative columns. The demo's
+  screen-reader counter follows the animated value, so verify announcements rather than assuming
+  it exposes only the final number. Test carry boundaries, zero, rapid reversals, and reduced
+  motion. The rolling effect is CSS; demo controls use JavaScript. [Post](https://bsky.app/profile/did:plc:eaimln3uk5ntgmykcbxrmsyp/post/3n4j5puve222o).
+- **Tethered notes and visibility.** [Matt Smith's anchor-positioning guide](https://allthingssmitty.com/2026/10/05/css-does-your-tooltip-positioning-now/)
+  separates placement from showing a note, using `:has()` on a shared ancestor when trigger and
+  note are not siblings. Check [`position-area`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position-area)
+  and [`position-try-fallbacks`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position-try-fallbacks),
+  not just `anchor-name`. Preserve readable inline notes or a usable unanchored popover; reset
+  popover margins/insets deliberately. Repeat components to test anchor identity, then test
+  scrolling, corner overflow, keyboard activation, dismissal, and document-order reading.
+  Positioning does not supply tooltip or menu semantics. [Post](https://bsky.app/profile/did:plc:xkxizggv35fgflpv4bt7oyyz/post/3mypetk72po2i).
 - **Commented 3D carousel.** [Ana Tudor's pure-CSS demo](https://codepen.io/thebabydino/pen/dPXVyqN)
   derives card angles and depth from item count, width, and `tan()`, with an ordered transform
   chain. Study it as a decorative demo, not a complete carousel control. Check
@@ -170,6 +193,15 @@ not a production default. The initial pass covered the public likes catalog as o
   Keep computed geometry separate from essential content state.
   [Layout post](https://bsky.app/profile/did:plc:kzbz4qsltwkq3baxgue7ju4k/post/3mzlptlwfhc2g),
   [grid demo post](https://bsky.app/profile/did:plc:kzbz4qsltwkq3baxgue7ju4k/post/3mtdydv4yck2b).
+- **CSS state-machine study.** [Capeletto's Solitaire port](https://codepen.io/editor/alowpoly/pen/01a232a7-0734-77bf-910e-63958135b9fa)
+  credits Wes Cherry's original game. Its About text describes numeric state in a zero-timeline
+  transition bank and separate timelines for state and input. Treat this as an experimental,
+  demo-only investigation, not a reason to move application logic into CSS. Check registered
+  properties and the exact [`animation-timeline`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-timeline)
+  behavior on target builds; parsing support does not prove the state machinery works. Trace a
+  deal, legal move, undo, and resize before borrowing anything, and assess keyboard operation
+  separately. Keep a static explanation or ordinary scripted implementation as the fallback.
+  [Discovery post](https://bsky.app/profile/did:plc:fl26qf2ezkfpcjozja5t5ixh/post/3n4fivc3ruc2e).
 - **Sibling-driven ornament.** [Jason Sabutis's rose window](https://codepen.io/jsabutis/pen/XJMwrYV)
   uses sibling values for geometry and color. [Firefox bug 2097799](https://bugzilla.mozilla.org/show_bug.cgi?id=2097799)
   is a reason to test repeated parent groups with different counts on the actual target build,
@@ -184,3 +216,13 @@ not a production default. The initial pass covered the public likes catalog as o
   [black-hole post](https://bsky.app/profile/did:plc:mhu5ya2asqislku2audcqmtm/post/3mtyi25vmkk2i), [LED post](https://bsky.app/profile/did:plc:nftkzupbqfhgc4h2cnaatp5w/post/3n2yjmwygxc24).
 - **Historical CSS talk.** [Mathias Bynens's CSSconf EU talk](https://youtu.be/WjP7TEKB7Uo)
   is a historical reference. Check current guidance before reusing a 2014 technique. [Post](https://bsky.app/profile/did:plc:mdzzw3bmt7jyif4bcvuyeboj/post/3n3fg2atoqk24).
+
+## Diagnostics and practice
+
+- **Repair before adding overrides.** [CSS Golf](https://golf.theadminbar.com/) provides target
+  comparisons and editable broken CSS, including cascade and positioning puzzles. Use a hole to
+  identify the originating declaration and explain the fix before optimizing the stroke count.
+  This is a practice tool, not evidence of accessible or production-ready components; test real
+  content, zoom, and relevant feature support separately. These [two](https://bsky.app/profile/did:plc:lyk2pixxcmyeu4jrapaq26fy/post/3n3p5fumg3u2p)
+  [posts](https://bsky.app/profile/did:plc:nux62joiy464ubu3l25jisu6/post/3n3p5fxl2zcd2)
+  discover the same resource, counted once.
