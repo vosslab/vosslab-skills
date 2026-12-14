@@ -4,10 +4,10 @@
 
 [vosslab-skills](../README.md) is a content-first skills repository with a guided Python
 installer. Authored Markdown and YAML remain canonical; generators create small tracked indexes
-and plugin manifests, while installation links source content into platform-owned directories.
+and plugin manifests. Installation links source content or packages it for Open WebUI import.
 
-Claude and Codex are primary targets. Cursor, OpenCode, Grok, and Hermes are compatibility targets
-with structural adapter validation rather than a live-client guarantee.
+Claude and Codex are primary targets. Cursor, OpenCode, Grok, Hermes, and Open WebUI are
+compatibility targets with structural adapter validation.
 
 ## Major components
 
@@ -50,6 +50,8 @@ The root [install_lib/](../install_lib/) package owns installation behavior:
   leftover symlinks into this clone that no current skill or agent claims.
 - [install_lib/interview.py](../install_lib/interview.py) owns prompts, summaries, and final
   confirmation.
+- [install_lib/openwebui.py](../install_lib/openwebui.py) packages tracked files and uses the
+  Open WebUI import preview to skip existing skill IDs and names before creating private skills.
 
 [source_me.sh](../source_me.sh) exposes both root packages through `PYTHONPATH` after loading the
 user shell environment. Neither runtime package depends on [tools/](../tools/).
@@ -76,15 +78,16 @@ files are small and intentionally tracked.
    to platforms with existing skill directories, with Claude and Codex as the fallback.
 4. Skill discovery reads the tracked category and skill sources. Agent discovery validates
    [agents/CATALOG.yaml](../agents/CATALOG.yaml) against authored Markdown.
-5. Each target's `skill_layout` decides the link shape. `category` targets (Codex, Hermes) link
+5. For link targets, `skill_layout` decides the link shape. `category` targets (Codex, Hermes) link
    canonical category directories beneath their skills root; `flat` targets (Claude, Cursor,
    OpenCode, Grok) link individual skills. Authored Claude agents become absolute symlinks to this
    clone for Claude and Grok.
 6. Codex, Cursor, and OpenCode agent projections become regular files because no authored file
-   exists in those native formats. The `skills_only` adapter (Hermes) projects no agents.
-7. Final confirmation installs the repository version over mismatched destination entries, then
-   unlinks any symlink directly beneath the target's destinations whose target resolves inside this
-   clone but matches no planned item.
+   exists in those native formats. Hermes links skills only. Open WebUI packages skills in an
+   import archive and can send it to an account's import API.
+7. Final confirmation refreshes the selected local outputs. Link targets remove stale symlinks
+   into this clone. The Open WebUI target writes the archive and imports it when account
+   credentials are configured.
 
 Edits to linked source content are visible immediately. Re-running the interview refreshes
 generated agent projections and changed links. Moving the clone requires another installer run so

@@ -81,6 +81,7 @@ category-required paths.
 | OpenCode | compatibility | `.config/opencode/skills` | `.config/opencode/agents` |
 | Grok | compatibility | `.grok/skills` | `.grok/agents` |
 | Hermes | compatibility | `.hermes/skills` | none |
+| Open WebUI | compatibility | `.local/share/vosslab-skills/open-webui/vosslab-skills.zip` | none |
 
 [index_lib/](../index_lib/) contains frontmatter parsing, discovery, agent projection, sidecar
 validation, index generation, manifest generation, and the merged `build_all.py` command.

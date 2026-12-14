@@ -65,18 +65,28 @@ need different native agent schemas, so those small projections are generated as
 Moving or deleting the clone breaks the source links; run the installer from the clone that should
 remain authoritative.
 
+### Hermes skills
+
+Select `hermes` to link the category directories beneath the default profile's
+`~/.hermes/skills/`. Check discovery with `hermes --profile default skills list --enabled-only`.
+Named profiles have their own skill catalogs. Use the profile that owns the installation for
+verification and chat. [Hermes skills](https://hermesagent.com/docs/user-guide/features/skills)
+
 ### Open WebUI skills
 
-Select `openwebui` in the installer interview. The installer writes a ZIP of the published skills
-and their tracked supporting files. Open **Workspace > Skills > Import** and upload that ZIP.
-Type `$` in a chat to select an imported skill.
+Select `openwebui` in the installer interview. It writes the published skills and their tracked
+supporting files to `~/.local/share/vosslab-skills/open-webui/vosslab-skills.zip`.
+Sign in to the intended Open WebUI account and upload the ZIP under **Workspace > Skills >
+Import**. Browser import uses your signed-in session and works without an API key. Type `$`
+in a chat to select an imported skill. [Open WebUI skills](https://docs.openwebui.com/features/skills/)
 
 For direct import, set `OPEN_WEBUI_URL` to the Open WebUI base URL and supply your Open WebUI
 account API key in `OPEN_WEBUI_API_KEY` before running the interview. Open WebUI must allow API
 key authentication and skill imports for your account. The installer shows the destination
 before asking for approval. Direct import creates private skills and skips existing names and
 IDs. To update a previously imported skill, use the browser's import preview to review and
-replace it. [Open WebUI API keys](https://docs.openwebui.com/features/authentication-access/api-keys/)
+replace it. In a container deployment, imported skills persist in Open WebUI's application data
+volume. [Open WebUI API keys](https://docs.openwebui.com/features/authentication-access/api-keys/)
 
 ## Update an installation
 

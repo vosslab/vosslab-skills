@@ -15,9 +15,8 @@ The installer uses the current operating-system home automatically. The intervie
 platforms with existing skill directories, or to Claude and Codex when it finds none. You can
 enter any supported platform names. The installer shows each destination and writes only after
 final approval. Skill sources and authored Claude agents are linked. Re-run the interview after
-changing target declarations, authored agents, or `agents/CATALOG.yaml`. Each run also unlinks stale
-symlinks beneath the selected destinations that point into this clone but no longer match a skill
-or agent, so renamed skills leave no dangling links.
+changing target declarations, authored agents, or `agents/CATALOG.yaml`. Link targets also remove
+stale symlinks that point into this clone and no longer match an installed skill or agent.
 
 Codex and Hermes link repository categories at `~/.codex/skills/<category>` and
 `~/.hermes/skills/<category>`. Claude keeps individual skill links flat at
@@ -28,11 +27,27 @@ shared compatibility location. Hermes installs skills only; it has no agent file
 Select `openwebui` to package the published skills for Open WebUI's own skill picker. See
 [INSTALL.md](INSTALL.md#open-webui-skills) for browser import and direct API import.
 
+## Invoke a skill
+
+| Interface | Example |
+| --- | --- |
+| Codex with the Vosslab plugin | Select `$vosslab-skills:repo-rules-reader`. |
+| Hermes chat CLI or TUI | Start in the repository and type `/repo-ru` to see `/repo-rules-reader` in autocomplete. Send `/repo-rules-reader` without quotes. |
+| Open WebUI workspace | Type `$repo-rules-reader` and select the imported skill. |
+| Open WebUI connected to Hermes | In a Hermes-backed chat, send `Use your installed repo-rules-reader skill. Call skill_view and apply it to this repository.` Include the repository path when the chat starts outside it. |
+
+In Hermes, use `/help repo-rules-reader` to check command availability and `/reload skills` to
+refresh the catalog. In the Open WebUI gateway setup, the browser picker uses Open WebUI
+workspace imports, while a plain-language request can load the copy installed for the Hermes
+profile. [Hermes skills](https://hermesagent.com/docs/user-guide/features/skills),
+[Open WebUI skills](https://docs.openwebui.com/features/skills/),
+[Open WebUI Hermes gateway](https://docs.openwebui.com/getting-started/quick-start/connect-an-agent/hermes-agent/#connect-the-hermes-gateway)
+
 ## Platform outputs
 
 | Source | Generated projection | Installation adapters |
 | --- | --- | --- |
-| `skills/<category>/<name>/SKILL.md` | `docs/SKILLS_INDEX.md` and platform manifests | `claude_markdown`, `codex_toml`, `cursor_markdown`, `opencode_markdown`, `skills_only` |
+| `skills/<category>/<name>/SKILL.md` | `docs/SKILLS_INDEX.md`, platform manifests, and the Open WebUI archive | `claude_markdown`, `codex_toml`, `cursor_markdown`, `opencode_markdown`, `skills_only`, `openwebui_import` |
 | `agents/<name>.md` | Target-specific agent file at install time | Claude Markdown (also Grok), Codex TOML, Cursor Markdown, OpenCode Markdown |
 | `agents/CATALOG.yaml` | `docs/AGENTS_INDEX.md` | Catalog identity, role, and access data |
 

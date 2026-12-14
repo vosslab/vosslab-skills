@@ -11,6 +11,8 @@
 
 ### Fixes and Maintenance
 
+- Documented skill selection in Codex, Hermes, and Open WebUI, including browser import
+  without an API key and the distinction between workspace skills and Hermes gateway skills.
 - Refined humanizer C04/C11/C19 for meaningful coverage facts, useful recaps, and bidirectional
   claim/quantity binding. Added pinned-source limits and constructed keep-as-is cases; newer
   advisory unit checks do not establish semantic fidelity. No new pattern IDs or detector targets.
