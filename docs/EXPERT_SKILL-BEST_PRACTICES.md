@@ -323,15 +323,15 @@ changed) before regenerating.
 ## Applicability across the experts
 
 Every expert carries the universal required set (SKILL.md with a
-project-shape step, `agents/openai.yaml`, and the four reference guides). The
-book trio (`reference_survey.md`, `local_books.md`, and the gitignored
-`local-only/` corpus) lives only in book-backed skills. The table below
-classifies every expert on the corpus-format axis: a gitignored, opaque book
-corpus needs a `reference_survey.md`; a committed, structured guide set needs a
-linkable routing index. Each falls cleanly on one side.
+project-shape step, `agents/openai.yaml`, and the four reference guides). A
+book-backed skill adds a `reference_survey.md` and `local_books.md` for its
+untracked corpus. The survey can reference an existing local library in place
+and provide `references/local-only/` as a portable local source. A committed,
+structured guide set uses a linkable routing index.
 
 | Skill | Universal set | Corpus format | Book trio / routing mechanism |
 | --- | --- | --- | --- |
+| `active-learning-expert` | yes | local Markdown corpus | verified survey and source map for external education texts, with an optional ignored `local-only/` source |
 | `css-creative-expert` | yes | gitignored book corpus | book trio; CSS craft, layout, color design, effects, and motion survey |
 | `geometry-expert` | yes | gitignored book corpus | book trio; `reference_survey.md` reference implementation |
 | `game-design-expert` | yes | gitignored book corpus | book trio; successful-game cases, controls, surprise, art direction, and independent assessment |

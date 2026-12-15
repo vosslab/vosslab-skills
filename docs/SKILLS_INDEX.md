@@ -4,7 +4,7 @@
 
 Compact index of skills in this repository. Each item links to the skill definition and gives a short purpose summary.
 
-Total skills: 47
+Total skills: 48
 
 ## Orientation
 
@@ -37,6 +37,7 @@ Delegation, parallel execution, monitoring, and multi-agent workflows.
 
 Domain-specialist implementation workflows governed by expert-skill guidance.
 
+- [experts/active-learning-expert/SKILL.md](../skills/experts/active-learning-expert/SKILL.md): Redesign one Djot lecture deck for active learning and propose a standalone task.
 - [experts/bptools-writer-expert/SKILL.md](../skills/experts/bptools-writer-expert/SKILL.md): Create, edit, and review biology-problems bptools question generators and YAML banks, including student-facing wording, distractor design, randomization, anti-cheat, and BBQ/QTI output via `bptools.py` and `qti_package_maker`.
 - [experts/color-accessibility-expert/SKILL.md](../skills/experts/color-accessibility-expert/SKILL.md): Detect and fix WCAG color-contrast failures in source files and images using measured, hue-preserving replacements.
 - [experts/css-creative-expert/SKILL.md](../skills/experts/css-creative-expert/SKILL.md): Use when CSS-specific composition, cascade behavior, responsive layout, theming, or motion requires design or diagnostic judgment.

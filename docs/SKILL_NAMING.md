@@ -125,6 +125,7 @@ hyphen-token (5+ chars) with another skill or has a content collision.
 
 | Skill | Status | Previous name | Rationale |
 | --- | --- | --- | --- |
+| `active-learning-expert` | compliant | (new) | Active learning names the teaching specialty, `act` is a unique prefix, and `-expert` fits evidence-informed design and review. |
 | `agents-md-fixer` | compliant | (new) | `-fixer` suffix family for in-place trim/standardize of a named artifact (`AGENTS.md`). |
 | `arch-docs` | compliant | (unchanged) | Clean `-docs` suffix, unique leading token. |
 | `audit-code-reviewer` | compliant | review-code-changes | First-2 "audit code" reads as the activity; user-confirmed acceptable. |

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Active Learning Expert"
+  short_description: "Add active learning to a Djot lecture deck"
+  default_prompt: "Use $active-learning-expert on my Djot lecture deck. Propose one standalone active-learning task and revise the deck with evidence-informed prompts and feedback."

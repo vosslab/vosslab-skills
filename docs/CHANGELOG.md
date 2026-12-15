@@ -1,5 +1,10 @@
 ## 2026-12-15
 
+### Additions and New Features
+
+- Added `active-learning-expert` to revise a single Djot lecture deck and propose a standalone
+  active-learning task using targeted readings from the local education corpus.
+
 ### Fixes and Maintenance
 
 - Documented how to find prose word splits after reflow and verify joins against
