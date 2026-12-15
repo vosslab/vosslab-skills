@@ -1,4 +1,29 @@
+## 2026-12-15
+
+### Fixes and Maintenance
+
+- Documented how to find prose word splits after reflow and verify joins against
+  adjacent physical source lines and other occurrences of the same word.
+- Clarified how to stream DjVu text without creating an output file named `-`.
+
 ## 2026-12-14
+
+### Fixes and Maintenance
+
+- Replaced direct Poppler raster advice in the book-to-Markdown PDF repair
+  playbook with a bounded in-memory PyMuPDF rendering example that records
+  source geometry and avoids persistent image output.
+- Documented checks for missing table cells and EPUB package links that can
+  survive Markdown cleanup.
+- Clarified how to pass filenames beginning with a hyphen to the conversion
+  commands.
+- Documented the PDF extractor's default output and sidecar paths so writing
+  commands specify the destination even when extracting only a page sample.
+- Documented a bounded running-head comparison for missing table and section
+  headings near page edges.
+- Documented how to verify detached initials, missing glyphs, and contents
+  locators against the visible source PDF.
+- Documented source checks for alternating running heads merged into body text.
 
 ### Additions and New Features
 

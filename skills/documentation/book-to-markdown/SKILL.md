@@ -20,6 +20,11 @@ Run the examples from the book-to-Markdown tools checkout after
 `source source_me.sh`. Pass the source as `source_file`, extracted
 Markdown as `raw_file`, and cleaned Markdown as `candidate_file`.
 Supply report paths explicitly when requesting JSON output.
+Use absolute file paths and quote their expansions in commands. This keeps a
+filename beginning with `-` from being parsed as a CLI option.
+Pass `--output "$raw_file"` for every PDF extraction that writes Markdown,
+including a page sample. The text-layer extractor otherwise defaults to the
+source path with a `.md` suffix and derives its sidecar paths from that output.
 
 ```bash
 source source_me.sh

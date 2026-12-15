@@ -28,6 +28,10 @@ pandoc "$source_file" --to gfm --wrap=none --output "$raw_file"
 djvutxt "$source_file" "$raw_file"
 ```
 
+For a DjVu text probe sent to stdout, omit the output filename and capture
+stdout from `djvutxt --page=1 "$source_file"`. A literal `-` as the
+output filename creates a file named `-`.
+
 When formatting debris survives plain Pandoc, compare a sample with
 `--lua-filter extract/semantic_markdown.lua`. The filter expects Pandoc title
 metadata. Supply `--metadata "title:$source_title"` when the source lacks
@@ -50,6 +54,9 @@ convert its book pages.
   `--skip-running-heads`, `--skip-page-numbers`, `--skip-seams`,
   `--skip-heading-synthesis`.
 - Use `--running-head-*` overrides for short classifier experiments.
+- If numbered table or section headings disappear near a page edge, compare
+  the affected pages using `--skip-running-heads`. Verify the headings against
+  the source before restoring them or changing the whole-book extraction.
 - Keep override changes in the source sample and then re-validate on a full pass only
   when evidence supports the change.
 
@@ -59,6 +66,20 @@ count follows markup cleanup and guarded joins. `after_lines` follows the
 later enabled passes. With `--measure`, the report describes simulated text
 changes and the input bytes stay intact. Use the report and removal sidecar
 to trace individual changes and verify ambiguous joins against the source.
+
+## Semantic structure checks
+
+For sources with semantic HTML tables, compare a bounded sample before and after cleanup.
+Check captions, table bodies, meaningful cell text, and the original row and column
+associations. Inspect nested lists and labels inside cells. When content is missing, compare
+the same region in the native source and the cleaner's `.removed.md` sidecar. Restore the
+source-supported structure as readable Markdown or text, then check other tables for the
+same loss.
+
+For EPUB-derived text, scan the cleaned output for links with package targets such as
+`](#chapter.xhtml...)` and escaped HTML anchors such as `&lt;a ... href=...&gt;` or
+`\<a ... href=...\>`. Remove unusable package targets and markup while retaining useful
+visible labels and printed destination text. Scan again after the repair.
 
 ## Structural remediation
 

@@ -83,15 +83,60 @@ retain a sidecar for every destructive pass.
 ## Inspect PDF source pages
 
 Render the full original MediaBox to review reading order, glyphs, and
-tables. Poppler's default `pdftoppm` behavior without `-cropbox` uses
-the MediaBox. In PyMuPDF, passing `clip=page.mediabox` alone does not
-expand the active CropBox. Check MediaBox, CropBox, rotation, and render
-dimensions. Enlarge a region when its relevant marks are too small.
+tables. Use PyMuPDF from the sourced tools checkout; do not use direct
+`pdftoppm` or another raster CLI for this review. Capture the raster bytes in
+memory or on stdout, and keep the source PDF unchanged. Record source page
+number, original MediaBox, CropBox, rotation, and raster dimensions. Enlarge a
+region when its relevant marks are too small.
+
+This bounded example opens the source by its explicit path, records original
+geometry before changing the render view, resets rotation, and expands CropBox
+to the full MediaBox extent in the open document. PyMuPDF's unrotated
+CropBox coordinates use a zero vertical origin, so the example translates the
+MediaBox origin instead of passing its rectangle directly. It never saves the
+PDF or a raster file, so the source is unchanged. Supply one zero-origin page
+index per invocation. This example writes that page's PNG bytes to stdout and
+its geometry record to stderr.
+
+```python
+import sys
+import pymupdf
+
+source_file = "/absolute/path/to/source.pdf"
+page_index = 0  # zero-origin index; set this to one page per invocation
+
+with pymupdf.open(source_file) as doc:
+	# The box and rotation edits affect this open document only. Never call save.
+	page = doc[page_index]
+	media_box = page.mediabox
+	media_box_values = tuple(media_box)
+	crop_box = tuple(page.cropbox)
+	rotation = page.rotation
+	page.set_rotation(0)
+	full_page = pymupdf.Rect(media_box.x0, 0, media_box.x1, media_box.height)
+	page.set_cropbox(full_page)
+	pixmap = page.get_pixmap(matrix=pymupdf.Matrix(1.5, 1.5), alpha=False)
+	print(
+		f"page={page_index + 1} MediaBox={media_box_values} "
+		f"CropBox={crop_box} rotation={rotation} "
+		f"raster={pixmap.width}x{pixmap.height}",
+		file=sys.stderr,
+	)
+	sys.stdout.buffer.write(pixmap.tobytes("png"))
+```
+
+The page bytes go to stdout and the geometry record goes to stderr. Pipe the
+PNG bytes directly to an image viewer; do not redirect stdout to a persistent
+image file. Confirm the rendered view shows the whole MediaBox before relying
+on it for source review. If PyMuPDF rejects the normalized rectangle or the
+render does not show the recorded full-page extent, record the source geometry
+and hand off that page as unsupported for this rendering procedure.
 
 Register text coordinates to the raster before checking a glyph. Reopen
-the PDF, normalize rotation and CropBox to the MediaBox, then extract fresh
-coordinates, or verify an explicit transform against matching source
-anchors. Use the position as a guide and confirm content visually.
+the source PDF separately, normalize rotation and CropBox on an in-memory
+copy, then extract fresh coordinates, or verify an explicit transform against
+matching source anchors. Use the position as a guide and confirm content
+visually.
 
 For positioned word reports, inspect
 `python3 tools/pdf_region_text.py --help`. The report lists word identifiers,
@@ -104,6 +149,15 @@ hyphen. For a compound printed with a hyphen, retain the hyphen and remove
 only the break. Preserve the hyphen and spacing of suspended forms such as
 "human- and culture-dependent". If a float interrupts prose, restore the
 sentence and keep the printed caption or table with its reference.
+
+After reflow, search prose for a hyphen between letter fragments separated by
+spaces or line breaks. Use these matches to locate possible word splits. For
+repeated cases, match both fragments and neighboring words to adjacent physical
+lines in the source.
+Check unwrapped occurrences of the same word and any literal hyphens elsewhere
+in the source, including cited titles and proper names. Record each distinct
+edit and its source page so a reviewer can replay the changes. Leave ambiguous
+spellings for direct inspection.
 
 ## Read the audit trail
 
@@ -218,6 +272,27 @@ repairing content. Use source-page checks to verify the resulting text.
   output loses a section that the source clearly starts there.
 - OCR-inserted punctuation can leave a missed page seam; keep the visible break or
   repair the local paragraph after comparison, rather than broadening the join rule.
+- An enlarged first letter can extract as a one-letter paragraph. Look for a
+  standalone capital followed by a lowercase fragment. Rejoin them only when the
+  rendered source places the capital at the start of that word. The PDF text layer
+  can also omit a visible letter, so use the rendered text to resolve a disputed
+  word when the extraction and candidate agree on the suspect spelling.
+- A contents locator can appear alone near a page edge and be removed as a folio.
+  Compare the original positions of the number, its wrapped entry, and the actual
+  folio. Attach the locator to its entry when the source confirms the relationship.
+- ASCII conversion can collapse the ends of a locator range when it discards
+  the intervening dash. Compare index entries and their locators against the
+  source before and after normalization. For a multi-column index, read each
+  column in order and keep subentries and continued locators with their entries.
+  Map a source range dash to an ASCII hyphen before encoding.
+- A centered chapter title can extract as several separate paragraphs. Compare
+  the body opener with the contents entry and inspect the original title and
+  author positions. Join the title's wrapped lines into one Markdown heading
+  and retain the author separately when the source presents a byline.
+- A running head or folio can be fused to the first body line. Match repeated
+  text in the output to the source's page-edge positions before removing it.
+  Check alternating page headers separately, then join the page seam only when
+  the adjacent source text belongs to the same paragraph.
 - EPUB exporters may encode code as colored paragraph and span fragments without a
   `pre` or `code` container. The text can remain readable while copyable fencing is
   weak. Group and fence those fragments only after a source sample establishes
