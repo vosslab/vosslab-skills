@@ -1,3 +1,11 @@
+## 2026-12-17
+
+### Additions and New Features
+
+- Added WebKit's worked CSS function and list-marker recipes to the Bluesky CSS reading list,
+  with exact-feature checks, fallback boundaries, invalid-input checks, and list accessibility
+  verification steps. Counted the release guide once; skill defaults stay unchanged.
+
 ## 2026-12-15
 
 ### Additions and New Features

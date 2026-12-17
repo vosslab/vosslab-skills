@@ -7,6 +7,16 @@ not a production default. The initial pass covered the public likes catalog as o
 
 ## Layout and design systems
 
+- **Native function and marker recipes.** [WebKit's worked Safari 27.3 examples](https://webkit.org/blog/18661/webkit-features-for-safari-27-3/)
+  include a reusable `@function` tint helper, inline `if()`, typed `attr()`, and real list-marker
+  content. Use the examples as implementation studies, not a cross-browser support guarantee;
+  [MDN marks `@function` limited availability](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@function).
+  Keep usable color and layout rules outside the enhancement gate, then check computed results
+  with missing and invalid inputs. Check [`at-rule()` feature queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@supports#at-rule)
+  separately from basic `@supports`; a recognized at-rule does not prove every call returns a
+  valid value. For [`::marker`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::marker),
+  retain native list markers as the fallback and essential status in real text; test wrapped
+  items and assistive-technology output. [Discovery post](https://bsky.app/profile/did:plc:wsvbkey2oifwfbsjbwigre7x/post/3n4pcpzsrsk2s).
 - **Structured data is not just a grid.** [Krisztina Zavecz's table/Grid comparison](https://www.htmhell.dev/adventcalendar/2026/12/)
   tests native tables, role-based grids, and table/Grid hybrids with screen readers. Treat the
   results as worked cases, not a universal browser matrix. Preserve a semantic table and usable
