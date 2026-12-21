@@ -5,6 +5,14 @@
 - Added Marina Aisa's cross-document view-transition guide to the Bluesky CSS reading list,
   with same-origin and unique-name requirements, separate feature checks, ordinary-link
   fallbacks, and reduced-motion and history-navigation checks. Skill defaults stay unchanged.
+## 2026-12-21
+
+### Fixes and Maintenance
+
+- Updated hyphen-leading path guidance with direct actions: quote absolute
+  paths, pass relative paths after `--` when supported, or prefix them with `./`.
+- Documented the PDF positioned-word helper's coordinate frame and zero-origin
+  MediaBox limit so reports are interpreted against the correct source geometry.
 
 ## 2026-12-17
 

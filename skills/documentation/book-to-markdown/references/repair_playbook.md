@@ -139,10 +139,12 @@ matching source anchors. Use the position as a guide and confirm content
 visually.
 
 For positioned word reports, inspect
-`python3 tools/pdf_region_text.py --help`. The report lists word identifiers,
-extractor order, and words that cross the requested rectangle. Check the
-crossers in the full-page render and establish row or label associations from
-the source.
+`python3 tools/pdf_region_text.py --help` and pass the source, page, rectangle,
+report directory, and output name explicitly. Coordinates are unrotated
+MediaBox-relative top-left PDF points; the helper supports only zero-origin
+MediaBoxes. The report lists word identifiers, extractor order, and words that
+cross the requested rectangle. Check crossers in the full-page render and
+establish row or label associations from the source.
 
 In a line-wrap split, join the two word parts and remove the wrapping
 hyphen. For a compound printed with a hyphen, retain the hyphen and remove
