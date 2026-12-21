@@ -123,6 +123,18 @@ not a production default. The initial pass covered the public likes catalog as o
 
 ## Motion and interaction demos
 
+- **Cross-document shared elements.** [Marina Aisa's catalogue-to-product guide](https://marinaaisa.com/blog/view-transitions/)
+  pairs image, background, and text snapshots across ordinary page links. Both same-origin
+  documents opt in with [`@view-transition`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@view-transition);
+  preserve working links and enable the enhancement only under
+  `prefers-reduced-motion: no-preference`. Give each rendered element a unique
+  [`view-transition-name`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/view-transition-name)
+  and reuse that name for its counterpart on the destination page. `match-element` cannot pair
+  different documents. Check cross-document support separately from same-document transitions,
+  and check [`view-transition-class`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/view-transition-class)
+  before sharing timing and stacking rules. Test multiple cards, back/forward navigation,
+  reduced motion, and navigation without transitions; duplicate names skip the animation.
+  [Discovery post](https://bsky.app/profile/did:plc:tpem4cjgzwlpu5cvevvcsfwn/post/3n4rkbrywg22d).
 - **Rolling number columns.** [Haz's commented odometer demo](https://codepen.io/diegohaz/pen/ogWOQWw)
   combines registered `--value`, digit columns, carry math, and hidden leading places. Check
   [`round()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/round),

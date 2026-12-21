@@ -1,3 +1,11 @@
+## 2026-12-20
+
+### Additions and New Features
+
+- Added Marina Aisa's cross-document view-transition guide to the Bluesky CSS reading list,
+  with same-origin and unique-name requirements, separate feature checks, ordinary-link
+  fallbacks, and reduced-motion and history-navigation checks. Skill defaults stay unchanged.
+
 ## 2026-12-17
 
 ### Additions and New Features
