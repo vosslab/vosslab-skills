@@ -33,9 +33,14 @@ edit that fixes it. Keep passages that already work.
   For C04, remove unsupported online-presence or media-coverage praise, not a supplied activity,
   measured presence, or meaningful coverage fact. Keep purposeful press inventories and useful unnamed
   coverage; flag missing attribution without inventing an outlet, result, or audience response.
-  Basis: [Zonder Labs](checklist-sources.md#clarity-and-structure) and
-  [McDonald on peer review](checklist-sources.md#voice-and-human-judgment). The wiki's
-  revision-practices guide has the research-introduction studies.
+  For C04, specify a person's or organization's institutional or role relationship only when the
+  source supplies it; otherwise flag the gap. Keep statistical and stated cultural associations,
+  ordinary cost modifiers, and necessary legal wording. `Associated with` does not authorize
+  upgrading a connection to causation, membership, employment, or leadership.
+  Basis: [Zonder Labs](checklist-sources.md#clarity-and-structure),
+  [McDonald on peer review](checklist-sources.md#voice-and-human-judgment), and
+  [pattern catalogs](checklist-sources.md#pattern-tools). The wiki's revision-practices guide
+  has the research-introduction studies.
 
 ## Edit for this writer and reader
 

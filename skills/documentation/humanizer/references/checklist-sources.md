@@ -146,6 +146,18 @@ they are. Neither counts as human testing of this checklist.
   names; a teaching recap may repeat the definition readers need. `If cooling fails, pump A stops`
   may become `Pump A stops if cooling fails`: the same actor, action, and condition remain. Keep
   equivalent `50 ms` and `50 milliseconds`; matching the digits alone cannot validate the quantity.
+- **Bronsdon's [missing-relationship revision](https://github.com/conorbronsdon/avoid-ai-writing/tree/be9d8731c83dd12d0b0c11e1340f44afb0daaea2)**
+  (maintainer editorial guidance with secondary Wikipedia attribution): C04 asks what relationship
+  a vague institutional or role connection leaves unspecified. State the relationship only when
+  the source supplies it; otherwise flag the gap. Keep statistical and stated cultural
+  associations, ordinary cost modifiers, and necessary legal wording. No human/model frequency
+  study, detector rule, reader test, or personal-voice test validates this judgment.
+  Constructed cases: if a record states that Lee advised an institute, `Lee was associated with
+  the institute` may become `Lee advised the institute`; absent that record, flag the missing role
+  rather than invent employment. Keep `The variant is associated with higher risk in this sample`:
+  changing it to `causes` would strengthen the claim. These are proposed editorial decisions,
+  not human testing or measured benefits. Later attribution-matcher and unsupported-frequency
+  corrections add no missing action to the existing function-based checks.
 - **Simon Willison, [LLM cliche highlighter](https://tools.simonwillison.net/llm-cliche-highlighter)**
   (pattern matcher): inspect repeated openers and sentence frames, staged reveals, stacked
   questions, and negation chains. Matches can also reflect intentional teaching, technical lists,

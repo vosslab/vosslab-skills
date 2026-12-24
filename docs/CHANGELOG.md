@@ -1,3 +1,20 @@
+## 2026-12-23
+
+### Additions and New Features
+
+- Added three Bluesky CSS reading-list resources: Tudor's historical pentagon and triangular
+  image constructions, and Bramus's retargetable view-transition guide. Included dependency and
+  exact-feature boundaries, fallback behavior, and practical clipping and interruption checks.
+  Preserved existing entries and skill defaults; no toolkit installation or demo execution.
+
+## 2026-12-21
+
+### Fixes and Maintenance
+
+- Refined humanizer C04 for vague institutional and role relationships: use only source-backed
+  specificity, flag missing roles, and preserve statistical, cultural, cost, and legal associations.
+  Added pinned editorial provenance and constructed change/keep cases; no detector target or new ID.
+
 ## 2026-12-20
 
 ### Additions and New Features

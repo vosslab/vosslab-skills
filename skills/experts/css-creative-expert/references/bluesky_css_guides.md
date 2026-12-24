@@ -123,6 +123,19 @@ not a production default. The initial pass covered the public likes catalog as o
 
 ## Motion and interaction demos
 
+- **Retargetable snapshot animation.** [Bramus's interruptible view-transition guide](https://www.bram.us/2026/12/20/retargetable-view-transitions/)
+  and the [toolkit documentation](https://raw.githubusercontent.com/GoogleChromeLabs/view-transitions-toolkit/main/docs/retargetable.md)
+  explain a JavaScript-assisted workaround, not native CSS retargeting. It keeps prior Web
+  Animations running and adds destination-relative deltas, separating translation on the group
+  from scaling on the image pair. Treat this as an experimental implementation study; check
+  [`startViewTransition()`](https://developer.mozilla.org/en-US/docs/Web/API/Document/startViewTransition)
+  and [additive composition](https://developer.mozilla.org/en-US/docs/Web/API/KeyframeEffect/composite)
+  separately, then exercise the toolkit on target builds. Its optional pseudo-element
+  `getBoxQuads()` path has a hidden-mirror fallback; ordinary element geometry support does not
+  prove pseudo-element support. Give participating elements unique transition names. Interrupt
+  rapid moves, resizes, entry, and exit; inspect monitored colors and opacity as well as geometry.
+  Keep the DOM update usable without transitions and apply it directly under reduced motion.
+  [Discovery post](https://bsky.app/profile/did:plc:343p6xcgmvkpz5abgezlgyep/post/3n553h4vy4s2l).
 - **Cross-document shared elements.** [Marina Aisa's catalogue-to-product guide](https://marinaaisa.com/blog/view-transitions/)
   pairs image, background, and text snapshots across ordinary page links. Both same-origin
   documents opt in with [`@view-transition`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@view-transition);
@@ -183,6 +196,22 @@ not a production default. The initial pass covered the public likes catalog as o
 
 ## Shapes and creative techniques
 
+- **Pentagon construction study.** [Ana Tudor's regular-pentagon demo](https://codepen.io/thebabydino/pen/Abaxxx?editors=0100)
+  derives rhombus geometry in SCSS and combines nested overflow clipping with ordered transforms.
+  This is a historical decorative demo, not a single-element production component; its source
+  imports Compass. Inspect the compiled CSS rather than assuming that dependency is available.
+  Use the [transform reference](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transform)
+  to trace the inverse transforms, then resize and check clipping and alignment before reusing
+  the construction. Keep meaningful content outside the decorative geometry.
+  [Discovery post](https://bsky.app/profile/did:plc:4hm2yozxzsakerfalloor5s6/post/3n5dlsagogk25).
+- **Triangular image windows.** [Tudor's 2013 image demo](https://codepen.io/thebabydino/pen/DdGJPV)
+  skews overflow-hidden link containers and counter-skews their images and generated labels.
+  The creator preserves it as a historical study and recommends modern `clip-path` instead.
+  Compare with [`clip-path: polygon(...)`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/clip-path)
+  for the actual target browsers; keep ordinary rectangular images and real link text usable
+  without clipping. Change the aspect ratio and inspect image distortion, seams, pointer areas,
+  and keyboard focus. The demo's hover-only opacity cue and generated labels are not a complete
+  accessible-link recipe. [Discovery post](https://bsky.app/profile/did:plc:4hm2yozxzsakerfalloor5s6/post/3n5dlsagogk25).
 - **Checkbox corner cutout.** [Haz's standalone tip](https://bsky.app/profile/did:plc:eaimln3uk5ntgmykcbxrmsyp/post/3n4bmjux6sk2s)
   explains a card border derived from checkbox size and gap; the supplied video alt text walks
   through the rounded polygon geometry. This is an experimental demo, not a full control recipe.

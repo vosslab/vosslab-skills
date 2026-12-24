@@ -36,6 +36,8 @@ It applies equally to desktop, web, and mobile surfaces.
 - Keep forms short, labels explicit, and primary actions visually dominant.
 - Check that the screen communicates its purpose in three seconds.
 - Check that the main action is obvious and visually dominant.
+- For this user's trackers and information-dense lists, default to tight spacing and short rows, not spacious cards. Trim header/filter spacing, row padding, inter-element margins, and poster size before reducing readable type or control hit targets. Preserve clear group boundaries and accessible contrast.
+- Keep low-interest items visible but quieter when requested: use compact rows, dark gray text on light gray, and smaller grayscale imagery; disclose secondary details with an explicit expand control. Do not equate mild disinterest with exclusion or overwrite the user's saved rating to achieve a visual effect.
 - Read [`references/ui_ux_review.md`](references/ui_ux_review.md) for the full review checklist covering hierarchy, interaction quality, validation, state coverage, and accessibility.
 
 4. Review interaction quality.
@@ -49,6 +51,7 @@ It applies equally to desktop, web, and mobile surfaces.
 - Check whether edge states (empty, error, loading, offline) look intentional rather than broken.
 - Verify that validation messages are clear and actionable.
 - Verify that error recovery paths exist.
+- For density changes, measure representative row heights before and after at desktop, narrow mobile, and the responsive breakpoint. Include posterless, long-title, low-interest, and expanded-detail/note states; assert no horizontal overflow, exercise disclosure controls, and inspect rendered screenshots for clipping or overlap. Report measured examples as examples, not guarantees for every row.
 - Read [`references/testing_and_oracles.md`](references/testing_and_oracles.md) for the state matrix
   fixture corpus, oracle checklists, and inspectable artifact formats.
 
