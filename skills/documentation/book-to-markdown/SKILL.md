@@ -8,6 +8,8 @@ description: "Use when converting technical or scientific books from PDF, EPUB, 
 Convert files into readable, searchable reference text. Preserve headings, prose,
 math, tables, captions, and references in Markdown.
 
+This skill covers conversion-tool use and per-file content validation only.
+
 ## Default workflow
 
 ```text
@@ -39,7 +41,7 @@ against representative source passages and run the validators.
 - [Source selection and acquisition](references/source_selection.md)
 - [Conversion and cleanup details](references/conversion_and_cleanup.md)
 - [Repair playbook](references/repair_playbook.md)
-- [Verification and audits](references/verification_and_delivery.md)
+- [Candidate validation and content audits](references/verification_and_delivery.md)
 
 ## Fast start (PDF example)
 

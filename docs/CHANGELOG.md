@@ -24,6 +24,15 @@
   fallbacks, and reduced-motion and history-navigation checks. Skill defaults stay unchanged.
 ## 2026-12-21
 
+### Additions and New Features
+
+- None.
+
+### Behavior or Interface Changes
+
+- Clarified the generic book skill's file conversion and verification workflow.
+- Rephrased repair guidance as direct actions and made report output paths explicit.
+
 ### Fixes and Maintenance
 
 - Updated hyphen-leading path guidance with direct actions: quote absolute

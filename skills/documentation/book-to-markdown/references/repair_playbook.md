@@ -4,9 +4,8 @@
 
 Use this playbook after the extraction and cleanup scripts produce a candidate reference document.
 Optimize for agents that grep and read chunks: clean headings, compact prose,
-preserved technical meaning, and recoverable decisions. Do not reproduce print
-layout, page numbers, image placement, or a browser-oriented linked table of
-contents.
+preserved technical meaning, and recoverable decisions. Keep the document focused
+on semantic content, with clean headings and a plain-text contents outline.
 
 ## Evidence loop
 
@@ -75,28 +74,27 @@ and three unique prose-heavy technical controls.
 | Heading synthesis | only dotted multi-level numbered headings | Safely adds headings; all-caps and top-level `N. Title` overlap running heads and require judgment. |
 | Figure debris | >= 5 label atoms, figure context within 15 raw lines | 326 of 426 candidate runs had caption evidence. Re-measure code-heavy, uncaptioned, or nontechnical inputs. |
 
-The values in the table are sample-derived defaults. Structural
-safeguards remain enabled in every experiment: do not select a pass by word count
-alone, do not remove arbitrary angle-bracket text, protect code/tables/lists, and
-retain a sidecar for every destructive pass.
+The values in the table are sample-derived defaults. Keep structural safeguards
+enabled in every experiment: use source evidence alongside word counts, preserve
+arbitrary angle-bracket text, protect code/tables/lists, and retain a sidecar for
+every destructive pass.
 
 ## Inspect PDF source pages
 
 Render the full original MediaBox to review reading order, glyphs, and
-tables. Use PyMuPDF from the sourced tools checkout; do not use direct
-`pdftoppm` or another raster CLI for this review. Capture the raster bytes in
-memory or on stdout, and keep the source PDF unchanged. Record source page
-number, original MediaBox, CropBox, rotation, and raster dimensions. Enlarge a
-region when its relevant marks are too small.
+tables. Use PyMuPDF from the sourced tools checkout for this review. Capture the
+raster bytes in memory or on stdout, and keep the source PDF unchanged. Record
+source page number, original MediaBox, CropBox, rotation, and raster dimensions.
+Enlarge a region when its relevant marks are too small.
 
 This bounded example opens the source by its explicit path, records original
 geometry before changing the render view, resets rotation, and expands CropBox
 to the full MediaBox extent in the open document. PyMuPDF's unrotated
 CropBox coordinates use a zero vertical origin, so the example translates the
-MediaBox origin instead of passing its rectangle directly. It never saves the
-PDF or a raster file, so the source is unchanged. Supply one zero-origin page
-index per invocation. This example writes that page's PNG bytes to stdout and
-its geometry record to stderr.
+MediaBox origin instead of passing its rectangle directly. Run this example as a
+read-only inspection: it leaves the PDF unchanged and sends raster bytes to stdout
+without writing a file. Supply one zero-origin page index per invocation. The
+example writes that page's PNG bytes to stdout and its geometry record to stderr.
 
 ```python
 import sys
@@ -106,7 +104,7 @@ source_file = "/absolute/path/to/source.pdf"
 page_index = 0  # zero-origin index; set this to one page per invocation
 
 with pymupdf.open(source_file) as doc:
-	# The box and rotation edits affect this open document only. Never call save.
+	# The box and rotation edits affect this open document only. Leave it unsaved.
 	page = doc[page_index]
 	media_box = page.mediabox
 	media_box_values = tuple(media_box)
@@ -125,12 +123,12 @@ with pymupdf.open(source_file) as doc:
 	sys.stdout.buffer.write(pixmap.tobytes("png"))
 ```
 
-The page bytes go to stdout and the geometry record goes to stderr. Pipe the
-PNG bytes directly to an image viewer; do not redirect stdout to a persistent
-image file. Confirm the rendered view shows the whole MediaBox before relying
-on it for source review. If PyMuPDF rejects the normalized rectangle or the
-render does not show the recorded full-page extent, record the source geometry
-and hand off that page as unsupported for this rendering procedure.
+The page bytes go to stdout and the geometry record goes to stderr. Pipe the PNG
+bytes directly to an image viewer and confirm that the rendered view shows the
+whole MediaBox before relying on it for source review. If PyMuPDF rejects the
+normalized rectangle or the render does not show the recorded full-page extent,
+record the source geometry and hand off that page as unsupported for this
+rendering procedure.
 
 Register text coordinates to the raster before checking a glyph. Reopen
 the source PDF separately, normalize rotation and CropBox on an in-memory
@@ -140,7 +138,7 @@ visually.
 
 For positioned word reports, inspect
 `python3 tools/pdf_region_text.py --help` and pass the source, page, rectangle,
-report directory, and output name explicitly. Coordinates are unrotated
+and an explicit report-output path. Coordinates are unrotated
 MediaBox-relative top-left PDF points; the helper supports only zero-origin
 MediaBoxes. The report lists word identifiers, extractor order, and words that
 cross the requested rectangle. Check crossers in the full-page render and
@@ -178,8 +176,9 @@ When a pass made a wrong call:
    supported switch or threshold, and compare reports and sidecars. Page-aware tests
    can skip running heads, page numbers, seams, or heading synthesis; the four
    `--running-head-*` controls are narrowly scoped classifier experiments.
-4. For a one-off, repair the candidate Markdown while preserving the reason in the
-   work record. Do not rerun a whole book merely to correct one local exception.
+4. For a one-off, repair the candidate Markdown and preserve the reason in the
+   work record. Rerun a whole book when a repeatable rule change requires it; for
+   a local exception, repair the candidate directly.
 
 ## Repair headings and contents
 
@@ -207,9 +206,10 @@ number or parent context where available:
   - 2.2 Triangulation
 ```
 
-Do not add Markdown anchors or links. Agents navigate these documents by heading
-grep plus line offset; duplicate headings make anchor suffixes uninformative. Delete
-the garbled printed TOC only after the replacement outline is complete.
+Write the replacement outline as plain text. Agents navigate these documents by
+heading grep plus line offset; duplicate headings make anchor suffixes
+uninformative. Delete the garbled printed TOC after the replacement outline is
+complete.
 
 ## Repair tables
 
@@ -257,9 +257,9 @@ Compare representative output windows to rendered source pages. Include at least
 - a bibliography run.
 
 Confirm that the output has no bare page-number lines, image syntax, active HTML/XML
-tags, or raw non-ASCII bytes. These removal checks do not prove quality by themselves:
-the source-page checks must show that semantic content survived. Attribute material
-word-count changes to reportable passes rather than enforcing a guessed percentage.
+tags, or raw non-ASCII bytes. Use source-page checks to confirm that semantic content
+survived. Attribute material word-count changes to reportable passes rather than
+enforcing a guessed percentage.
 
 Run the [structural validators](verification_and_delivery.md) after
 repairing content. Use source-page checks to verify the resulting text.
