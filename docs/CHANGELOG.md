@@ -2,6 +2,8 @@
 
 ### Fixes and Maintenance
 
+- Split the humanizer review into individual checkboxes under the existing C and E identifiers.
+  Moved worked examples and weekly update instructions into the companion source notes.
 - Refined humanizer C03/C16 to preserve evidence-backed role claims, warranted documentation
   uncertainty, stated design intent, and meaningful navigation or linked instructions. Added pinned
   source limits and keep-as-is cases; retained existing C14 punctuation guidance and all pattern IDs.

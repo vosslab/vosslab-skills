@@ -40,11 +40,14 @@ AI-like prose. Apply the same editing checks to your own user-facing writing.
 
 ## References
 
-- Read [references/ai-writing-checklist.md](references/ai-writing-checklist.md) for substantive
-  rewrites, voice matching, or a requested AI-writing review. Use only the relevant checks for
-  short edits. Ground each finding in a passage and what a reader might miss or misunderstand.
-- Read [references/checklist-sources.md](references/checklist-sources.md) when updating the checklist.
-  Distinguish empirical results, author feedback, practitioner advice, and tool behavior.
+- Use [references/ai-writing-checklist.md](references/ai-writing-checklist.md) for substantive
+  rewrites, voice matching, or a requested AI-writing review. Choose the sections that fit the
+  draft. A checked box means reviewed, even when the best edit is to keep the passage. Ground
+  each finding in a passage and what a reader might miss or misunderstand.
+- Read [references/checklist-sources.md](references/checklist-sources.md) for worked decisions,
+  evidence limits, and weekly updates. Keep one decision per checkbox in the checklist. Put
+  examples and source notes in the companion, distinguishing author feedback, empirical results,
+  practitioner advice, and tool behavior.
 - Read [references/writing-patterns.md](references/writing-patterns.md) when matching a voice sample
   or diagnosing a recurring writing pattern. It includes examples and upstream attribution.
 - Read [references/zonderlabs-clarity.md](references/zonderlabs-clarity.md) for tricky clarity edits,

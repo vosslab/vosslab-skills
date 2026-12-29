@@ -21,7 +21,7 @@ help the reader compare. Treat an added reaction, anecdote, or attribution as a 
 that needs the author's input, not as a way to make prose sound human.
 
 For an example from author feedback, see the Biostats email in
-[ai-writing-checklist.md](ai-writing-checklist.md#what-to-keep-or-change). For the writing sample
+[checklist-sources.md](checklist-sources.md#what-to-keep-or-change). For the writing sample
 study and McDonald's account, see [checklist-sources.md](checklist-sources.md#voice-and-human-judgment).
 
 

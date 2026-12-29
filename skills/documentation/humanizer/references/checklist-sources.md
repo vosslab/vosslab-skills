@@ -1,11 +1,44 @@
-# What shaped the checklist
+# Checklist examples and sources
 
-Use this map when updating the checklist or explaining why a pattern is worth checking. The
-editing instructions and examples are in [ai-writing-checklist.md](ai-writing-checklist.md).
-Everyday edits do not require opening the external links. Keep Dr. Voss's original list in
-[neil-approved-sources.md](neil-approved-sources.md). An article can justify trying a specific
-edit without proving a general rule. A catalog can supply examples without saying how common
-they are. Neither counts as human testing of this checklist.
+Use [ai-writing-checklist.md](ai-writing-checklist.md) for the editing pass. Come here for
+[worked decisions](#what-to-keep-or-change), [source notes](#clarity-and-structure), or
+[maintenance](#updating-the-checklist). The checklist works without external research.
+
+## What to keep or change
+
+The first four rows come from Dr. Voss's corrections to a Biostats email (E14-E16, C19-C20).
+The last three are constructed examples. Neither set comes from a controlled reader study.
+
+| Draft or proposed edit | What to do |
+| --- | --- |
+| `Please be in class at 5 p.m.` | In Dr. Voss's course email, state the meeting and keep his format: `We're meeting in person today at 5pm in SCH 612.` |
+| `If your group hasn't submitted the form, we'll settle your topic at the check-in.` | State that the form was due last week and have one person submit it now. Don't make the check-in a substitute. |
+| `Bring the work you've completed.` | If work wasn't assigned, keep `If you've started working on your tutorial, bring what you have.` |
+| `We'll work through the tutorial and discuss how to choose a regression model.` | Keep the existing tutorial. Don't add a separate lesson the instructor hasn't planned. |
+| `The reduction was observed following implementation.` | Find what fell, what was implemented, and who did it if the reader needs to know. Don't invent the actor or change `following` to `because of`. |
+| `The results suggest that the treatment may reduce growth in this sample.` | Keep `may` and `in this sample`; dropping them changes the conclusion. Keep a definite description of an observed result if the evidence warrants it. |
+| `Bring your notes, your draft, and any questions.` | Keep the real list and the author's Oxford comma. A pattern match isn't a reason to edit. |
+
+## Finding the evidence
+
+Search for the heading ID from the checklist. E01-E28 cover the editing process. C01-C20
+match the wiki's pattern IDs. C21-C24 are local checks for draft history, repeated frames,
+protected material, and detection. Match new wiki guidance by meaning as well as number.
+
+- E01-E13, E25-E26, C18: see [clarity and structure](#clarity-and-structure) and the wiki's
+  revision guide for the research-introduction studies.
+- E14-E19, E27-E28, C20-C21: see [voice and human judgment](#voice-and-human-judgment) and
+  Vinitsky's discussion of draft history below.
+- E20-E24, C19: see [meaning and certainty](#meaning-and-certainty) and the claim audits under
+  [pattern tools](#pattern-tools).
+- C01-C17, C22-C23: see [pattern tools](#pattern-tools), the examples and attribution in
+  [writing-patterns.md](writing-patterns.md), and
+  [punctuation and prevalence](#punctuation-and-prevalence).
+- C24: see [detection is a separate question](#detection-is-a-separate-question).
+
+Dr. Voss's original list is in [neil-approved-sources.md](neil-approved-sources.md). An article
+can justify trying a specific edit without proving a general rule. A catalog can supply examples
+without saying how common they are. Neither counts as human testing of this checklist.
 
 ## Clarity and structure
 
@@ -194,3 +227,34 @@ they are. Neither counts as human testing of this checklist.
   Their rewrite, refine, and audit stages suggest reviewing wording separately from final
   fidelity. Check the result against the original after each substantive pass; neither a style
   preset nor a lower heuristic score establishes that the change helped. Use E20 and C24.
+
+## Updating the checklist
+
+The weekly `ai-writing-research` digest compares the wiki's living checklist with both files.
+Use a source or author correction to change a decision, not to add a box for every new paper.
+
+1. Find the relevant heading in [ai-writing-checklist.md](ai-writing-checklist.md). Preserve its
+   ID and the author's preferences. If the guidance already fits, leave both files alone.
+2. Revise the existing action or add one short `- [ ]` line per distinct decision. Keep useful
+   exceptions visible as checks. Retire advice the evidence no longer supports.
+3. In this file, record the ID, source or feedback, what it shows, its limits, and one before/after
+   or keep-as-is case. Distinguish constructed examples from author feedback and reader tests.
+4. Read back both entries. Check that the action still works without these notes and that the
+   links from [../SKILL.md](../SKILL.md) reach both files.
+
+### Trying a proposed rule
+
+To try a proposed rule with people, compare original and edited drafts from the same genre.
+Ask intended readers, without identifying the rewrite, to say what happened, what they're
+supposed to do, or what the evidence supports. Separately ask the writer which phrasing sounds
+like them and whether either draft changes their meaning. Record what readers got wrong or
+couldn't find and whether the edit helped. This is a proposed spot check, not validation of the
+checklist.
+
+### Wiki references
+
+For research details and technical voice samples, see
+`guides/ai-writing-revision-practices.md`, `guides/ai-writing-cliche-checklist.md`, and
+`reports/neil-voss-writing-style-analysis.md` under
+`/srv/samba/share/wiki/research/ai-writing-and-authorship/`. Coauthored papers are secondary
+evidence for individual voice, not a style guide for student email.
