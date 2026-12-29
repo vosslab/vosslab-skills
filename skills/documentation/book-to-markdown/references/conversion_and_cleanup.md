@@ -26,6 +26,12 @@ pandoc "$source_file" --to gfm --wrap=none --output "$raw_file"
 
 # DjVu with a usable text layer.
 djvutxt "$source_file" "$raw_file"
+
+# Microsoft Compiled HTML Help. Requires pylibmspack and pandoc.
+# Install the Python extractor dependency when needed:
+python3 -m pip install pylibmspack
+python3 extract/chm_to_markdown.py "$source_file" --output "$raw_file" \
+  --title "$source_title" --year "$source_year" --source-label "$source_label"
 ```
 
 For a DjVu text probe sent to stdout, omit the output filename and capture
@@ -42,8 +48,12 @@ For Markdown or text input, use the source as the cleaner input. Use
 For image-only EPUB, confirm the reading order and compare a sample of the
 OCR output against the visible source text.
 For image-only DjVu, first try OCR on a bounded sample of rendered pages.
-For CHM, extract the HTML and use the source's contents order to select and
-convert its book pages.
+For CHM, `extract/chm_to_markdown.py` uses `pylibmspack.ChmArchive` to extract
+the source with path-safety checks enabled, reads the source `.hhc` contents
+sitemap, uses its order and nesting for Markdown headings, converts each linked
+page with Pandoc, and skips repeated page anchors. It requires `pylibmspack`
+and `pandoc`; it does not recover pages absent from the contents sitemap. Use
+optional title/year/source-label metadata only when source-supported.
 
 ## Calibrated options
 

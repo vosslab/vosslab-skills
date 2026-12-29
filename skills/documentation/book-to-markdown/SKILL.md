@@ -38,6 +38,10 @@ Run a bounded sample to choose the extraction route. Use source comparison to
 confirm omissions before merging another extraction. Verify the resulting text
 against representative source passages and run the validators.
 
+For CHM input, use the generic `extract/chm_to_markdown.py` command documented
+in the conversion details. It requires `pylibmspack` and Pandoc, extracts with
+`ChmArchive` path safety enabled, and follows the source `.hhc` contents sitemap.
+
 - [Source selection and acquisition](references/source_selection.md)
 - [Conversion and cleanup details](references/conversion_and_cleanup.md)
 - [Repair playbook](references/repair_playbook.md)
