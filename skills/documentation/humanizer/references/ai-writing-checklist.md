@@ -62,6 +62,8 @@ edit that fixes it. Keep passages that already work.
   unsupported one rather than inventing a history or discussion. For C05, read a single trailing
   significance clause as well as repeated ones. Keep a supported interpretation, concrete consequence,
   or literal action; an abstract noun or participle alone does not make the clause empty.
+  For C03, keep a vital/crucial-role statement when the passage supplies its mechanism or evidence;
+  name a more concrete contribution only when supported. A phrase match cannot judge that evidence.
   Basis: [Zonder Labs](checklist-sources.md#clarity-and-structure) and
   [pattern catalogs](checklist-sources.md#pattern-tools).
 - [ ] **C08-C11, C13-C16, C21-C22: Check what each repeated form does.** Read adjacent
@@ -80,6 +82,11 @@ edit that fixes it. Keep passages that already work.
   For C11, compare the opening and conclusion and repeated claim-example-closing paragraphs for what
   each adds. Condense only redundant material within the requested scope. Keep standalone abstracts,
   teaching recaps, parallel comparisons, and deliberate refrains; repeated wording alone is not waste.
+  For C16, keep genuine variability and stated design intent in documentation; check an unverified
+  behavior rather than removing `usually` or `is designed to` and strengthening a guess. Inspect a
+  link's rendered function and destination before deleting apparent residue. Keep real heading
+  navigation and meaningful linked instructions; resolve dummy targets only from verified facts.
+  A link exemption does not establish its truth, citation support, or preserved meaning.
   Basis: [Willison and Bronsdon](checklist-sources.md#pattern-tools),
   [Powell and Pew](checklist-sources.md#punctuation-and-prevalence), and the
   [Vinitsky discussion](checklist-sources.md#clarity-and-structure).

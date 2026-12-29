@@ -1,3 +1,20 @@
+## 2026-12-28
+
+### Fixes and Maintenance
+
+- Refined humanizer C03/C16 to preserve evidence-backed role claims, warranted documentation
+  uncertainty, stated design intent, and meaningful navigation or linked instructions. Added pinned
+  source limits and keep-as-is cases; retained existing C14 punctuation guidance and all pattern IDs.
+
+## 2026-12-26
+
+### Additions and New Features
+
+- Added Afif's shared-random mosaic-grid guide to the Bluesky CSS reading list, with named-key
+  sharing, fixed-configuration limits, separate random and experimental border-shape checks,
+  a plain-grid fallback, and seam, resizing, repeated-grid, and focus checks. Preserved existing
+  entries and skill defaults; no demo execution or browser-behavior verification is claimed.
+
 ## 2026-12-23
 
 ### Additions and New Features

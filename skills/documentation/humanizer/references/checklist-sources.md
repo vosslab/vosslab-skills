@@ -158,6 +158,27 @@ they are. Neither counts as human testing of this checklist.
   changing it to `causes` would strengthen the claim. These are proposed editorial decisions,
   not human testing or measured benefits. Later attribution-matcher and unsupported-frequency
   corrections add no missing action to the existing function-based checks.
+- **Bronsdon's [supported-role and documentation-uncertainty revision](https://github.com/conorbronsdon/avoid-ai-writing/tree/4bb8904c437c0cdaa54c40e40f37c4860a93b674)**
+  (maintainer editorial guidance and inert source-authored controls): C03 keeps an evidenced
+  vital/crucial contribution, even when the literal matcher flags it. C16 distinguishes unsupported
+  product-behavior guesses from genuine variation and stated intent. The documentation attribution
+  partly shares guidance with Mintlify; it is not independent empirical corroboration. Source-authored
+  keep-as-is example: `The cache is designed to survive one node failure, not two.` Retain the stated
+  design limit when supported. For `The importer typically skips duplicate rows`, verify the behavior
+  or flag the gap; deleting `typically` does not supply missing evidence. These are editorial examples,
+  not reader testing, current-model frequency estimates, or personal-voice validation.
+- **Bronsdon's [interval audit and Markdown-link correction](https://github.com/conorbronsdon/avoid-ai-writing/tree/1486d6932d0b6f373031696e2203d4b62d62b5b2)**
+  (maintainer historical-corpus audit and inert implementation/test changes): C16 keeps heading
+  navigation and meaningful linked instructions rather than deleting them as hashtags or placeholders.
+  Source-authored keep-as-is example, shown as code: `[Add a plugin](docs/plugins.md)` is an instruction
+  linked to documentation, not an empty slot. Confirm the actual destination before keeping a real
+  link; unfinished or dummy targets still need verified repair. A passing exemption is not citation
+  support, link truth, or semantic fidelity. The audit discloses prior knowledge, old models, unknown
+  author dependence and representation limits; alert rates are not authorship false positives or
+  measured reader benefit. Regression controls were inspected, not executed. The preceding
+  [modifier-count correction](https://github.com/conorbronsdon/avoid-ai-writing/tree/31c6a9aab87c6dcb17a42d1769d351613b4e2751)
+  adds no action beyond C14's existing keep-correct-hyphenation rule: lower point counts without
+  intervals do not prove population underuse or support punctuation quotas. No new pattern IDs.
 - **Simon Willison, [LLM cliche highlighter](https://tools.simonwillison.net/llm-cliche-highlighter)**
   (pattern matcher): inspect repeated openers and sentence frames, staged reveals, stacked
   questions, and negation chains. Matches can also reflect intentional teaching, technical lists,

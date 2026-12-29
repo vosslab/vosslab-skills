@@ -196,6 +196,19 @@ not a production default. The initial pass covered the public likes catalog as o
 
 ## Shapes and creative techniques
 
+- **Shared-random mosaic edges.** [Temani Afif's mosaic-grid guide](https://blog.master.dev/random-mosaic-grid/)
+  derives matching polygon edges from overlapping images and named `random()` cache keys.
+  An unregistered custom property does not freeze a sampled value; the named keys coordinate
+  neighboring vertices. These are fixed-configuration decorative studies, not the generic
+  responsive layout promised for a later article. Check the exact named-key syntax in
+  [MDN's `random()` reference](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/random)
+  separately from [experimental `border-shape`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/border-shape).
+  Keep an ordinary non-overlapping rectangular grid without either enhancement; `clip-path`
+  alone is only a fallback for the shaped border. Reload and resize to inspect seams, edge
+  crops, and overflow. Repeat grids to check intentional sharing: bare named keys are global
+  across the document. Preserve useful image alternatives and visible focus if images are links.
+  [Discovery post](https://bsky.app/profile/did:plc:koka2zeq5dyisqzzfoneslq6/post/3n5impwed722u),
+  [creator's post](https://bsky.app/profile/did:plc:kzbz4qsltwkq3baxgue7ju4k/post/3n5ghgxya3c2u).
 - **Pentagon construction study.** [Ana Tudor's regular-pentagon demo](https://codepen.io/thebabydino/pen/Abaxxx?editors=0100)
   derives rhombus geometry in SCSS and combines nested overflow clipping with ordered transforms.
   This is a historical decorative demo, not a single-element production component; its source
