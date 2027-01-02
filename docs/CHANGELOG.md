@@ -1,3 +1,12 @@
+## 2026-12-29
+
+### Additions and New Features
+
+- Added a scroll-event audit tip and MDN's worked timeline guide as one Bluesky CSS reading-list
+  resource, with scroller/axis checks, whole-animation support and reduced-motion gates,
+  shorthand reset and Firefox duration caveats, and a static fallback. Preserved existing
+  entries and skill defaults; no browser-behavior testing or script replacement is claimed.
+
 ## 2026-12-28
 
 ### Fixes and Maintenance

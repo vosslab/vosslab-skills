@@ -123,6 +123,20 @@ not a production default. The initial pass covered the public likes catalog as o
 
 ## Motion and interaction demos
 
+- **Audit scroll-event effects.** [Scott Tolinski's standalone tip](https://bsky.app/profile/did:plc:wdrbh3rhrpd2fwgpbmfmbzjh/post/3n5qogvezjs2s)
+  suggests reviewing progress bars and scroll-driven animations before replacing handlers. Use
+  [MDN's worked timeline guide](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations/Timelines)
+  to map scroll offset to keyframe progress; this does not measure loading or work completion,
+  or replace JavaScript's nonvisual side effects. Choose the scroller and axis deliberately;
+  test nested overflow, reverse scrolling, resizing, and content too short to scroll. Check
+  [the exact `scroll()` value](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-timeline/scroll)
+  on target builds: MDN marks it newly available, not supported on all older browsers. Gate
+  the whole decorative animation with `@supports` for the chosen `animation-timeline` value
+  and `prefers-reduced-motion: no-preference`, not just the timeline declaration, so unsupported
+  browsers do not run a time-based animation instead. Declare the timeline after any `animation`
+  shorthand, which resets it. MDN's examples use a nonzero duration for Firefox; verify that
+  behavior on the chosen builds. Keep readable static content outside the enhancement and
+  retain scripted behavior where it is still required.
 - **Retargetable snapshot animation.** [Bramus's interruptible view-transition guide](https://www.bram.us/2026/12/20/retargetable-view-transitions/)
   and the [toolkit documentation](https://raw.githubusercontent.com/GoogleChromeLabs/view-transitions-toolkit/main/docs/retargetable.md)
   explain a JavaScript-assisted workaround, not native CSS retargeting. It keeps prior Web
